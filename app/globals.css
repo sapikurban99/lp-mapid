@@ -386,3 +386,33 @@ main [id]{scroll-margin-top:88px}
 .ea-page #mulai .wrap{width:100%}
 @media (max-width:980px){.benefits{grid-template-columns:minmax(0,1fr)}.benefit{padding:28px 24px}}
 @media (max-width:640px){.subnav ul{flex-wrap:nowrap;overflow-x:auto;padding:12px 0}.subnav a{white-space:nowrap}.ea-page #mulai.vcta{padding:72px 0;min-height:0}}
+
+/* Search above the source tabs on /data-and-apis */
+.ds-search{display:flex;flex-direction:column;gap:8px;flex:1 1 320px;max-width:520px}
+.ds-search label{font-size:12px;line-height:16px;font-weight:600;color:#5c5c5c}
+#ds-q{height:48px;border:1px solid #ababab;border-radius:12px;padding:0 16px;font:400 16px Figtree,Arial,sans-serif;color:#000000;background:#ffffff;-webkit-text-fill-color:currentColor}
+#ds-q:focus{outline:2px solid #1b659d;outline-offset:1px;border-color:#1b659d}
+.ds-row[hidden]{display:none}
+.ds-empty{margin:16px 0 0;font-size:15px;line-height:22px;color:#5c5c5c}
+.ds-jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:20px}
+.ds-jump a{font-size:15px;line-height:32px;font-weight:600;color:#1b659d;text-underline-offset:4px}
+
+/* Pagination for the source tabs */
+.ds-pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0 0;border-top:1px solid #ababab4d}
+.ds-pager[hidden]{display:none}
+.ds-pinfo{margin:0;font-size:14px;line-height:20px;font-weight:600;color:#5c5c5c}
+.ds-pbtns{display:flex;flex-wrap:wrap;gap:6px}
+.ds-pbtns button{min-width:40px;min-height:40px;padding:0 14px;border:1px solid #ababab4d;border-radius:9999px;background:#ffffff;font:600 14px Figtree,Arial,sans-serif;color:#000000;cursor:pointer;-webkit-text-fill-color:currentColor}
+.ds-pbtns button:hover:not(:disabled){border-color:#121212}
+.ds-pbtns button[aria-current=page]{background:#121212;border-color:#121212;color:#ffffff}
+.ds-pbtns button:disabled{color:#ababab;cursor:default}
+@media (max-width:640px){.ds-pager{flex-direction:column;align-items:flex-start}.ds-pbtns button{padding:0 12px}}
+
+/* Coverage filter next to the source search */
+.ds-filters{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;margin-bottom:16px}
+.ds-reg{display:flex;flex-direction:column;gap:8px}
+.ds-reg-l{font-size:12px;line-height:16px;font-weight:600;color:#5c5c5c}
+.ds-seg{display:flex;gap:2px;background:#dcdcdc;border-radius:9999px;padding:4px;width:fit-content}
+.ds-seg button{border:0;background:transparent;border-radius:9999px;min-height:40px;padding:0 16px;font:600 14px Figtree,Arial,sans-serif;color:#5c5c5c;cursor:pointer;-webkit-text-fill-color:currentColor}
+.ds-seg button[aria-pressed=true]{background:#ffffff;color:#000000}
+.ds-seg button:hover{color:#000000}
