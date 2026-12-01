@@ -1,23 +1,33 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import ScriptRunner from '../components/ScriptRunner';
+import JsonLd from '../components/JsonLd';
+import Benefits from '../components/Benefits';
+import CtaBand from '../components/CtaBand';
+import { loadSections } from '../lib/content';
+import { PAGES, pageMetadata } from '../lib/site';
+import { DEMO_SCRIPTS, MAPLIBRE_CSS } from '../lib/scripts';
+import { graph, organization, softwareApplication } from '../lib/jsonld';
 
-function loadPage(name) {
-  const root = process.cwd();
-  const html = fs.readFileSync(path.join(root, 'content', `${name}.html`), 'utf8');
-  const scripts = JSON.parse(
-    fs.readFileSync(path.join(root, 'content', `${name}-scripts.json`), 'utf8')
-  );
-  return { html, scripts };
-}
+export const metadata = pageMetadata(PAGES.home);
 
 export default function HomePage() {
-  const { html, scripts } = loadPage('landing');
+  const top = loadSections(['home-hero', 'home-demo']);
 
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-      <ScriptRunner scripts={scripts} />
+      <JsonLd data={graph([organization(), softwareApplication()])} />
+      <link
+        rel="stylesheet"
+        href={MAPLIBRE_CSS.href}
+        integrity={MAPLIBRE_CSS.integrity}
+        crossOrigin="anonymous"
+        precedence="default"
+      />
+      <main id="main">
+        <div dangerouslySetInnerHTML={{ __html: top }} />
+        <Benefits />
+        <CtaBand />
+      </main>
+      <ScriptRunner scripts={DEMO_SCRIPTS} />
     </>
   );
 }

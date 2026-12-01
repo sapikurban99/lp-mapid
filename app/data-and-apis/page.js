@@ -1,24 +1,22 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import ScriptRunner from '../../components/ScriptRunner';
+import JsonLd from '../../components/JsonLd';
+import CtaBand from '../../components/CtaBand';
+import { loadSections } from '../../lib/content';
+import { PAGES, pageMetadata } from '../../lib/site';
+import { DATA_SCRIPTS } from '../../lib/scripts';
+import { graph, organization } from '../../lib/jsonld';
 
-export const metadata = {
-  title: 'MAPID Platform: data and APIs',
-  description:
-    'The open data, self-hosted software and paid APIs behind MAPID Platform, with licenses and documentation links.',
-};
+export const metadata = pageMetadata(PAGES.dataAndApis);
 
 export default function DataAndApisPage() {
-  const root = process.cwd();
-  const html = fs.readFileSync(path.join(root, 'content', 'data-and-apis.html'), 'utf8');
-  const scripts = JSON.parse(
-    fs.readFileSync(path.join(root, 'content', 'data-and-apis-scripts.json'), 'utf8')
-  );
-
   return (
     <>
-      <div dangerouslySetInnerHTML={{ __html: html }} />
-      <ScriptRunner scripts={scripts} />
+      <JsonLd data={graph([organization()])} />
+      <main id="main" className="ds-page">
+        <div dangerouslySetInnerHTML={{ __html: loadSections(['data-and-apis']) }} />
+        <CtaBand />
+      </main>
+      <ScriptRunner scripts={DATA_SCRIPTS} />
     </>
   );
 }

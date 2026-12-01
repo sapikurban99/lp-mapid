@@ -1,0 +1,26 @@
+<section id="demo" class="sec" aria-labelledby="demo-title" style="background: #f4f4f4">
+<div class="wrap">
+<div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 40px">
+<div style="max-width: 720px"><p class="label" style="color: #5c5c5c"><svg aria-hidden="true" width="12" height="16" viewBox="0 0 24 32" style="flex: none"><path d="M12 31C12 31 2 19.5 2 12a10 10 0 0 1 20 0c0 7.5-10 19-10 19z" fill="#1b659d" stroke="#1b659d" stroke-width="1.5"></path><circle cx="12" cy="12" r="3.5" fill="#ffffff"></circle></svg>Live demo</p><h2 id="demo-title" class="h-sec">Try it. Ask the map a question.</h2><p class="lead">Pick a question or type your own. The analysis runs for real on an OpenStreetMap extract of central Helsinki; the replies are scripted.</p></div>
+<p style="margin: 0; max-width: 360px; font-size: 14px; line-height: 21px; color: #5c5c5c">Demo data: OSM basemap and places are real. Warehouses, customers, CCTV and the flood zone are dummy data with a few deliberate errors, so you can watch the accuracy check fix them.</p>
+</div>
+<div class="d-shell">
+<div class="d-chat" aria-label="Demo chat">
+<div class="d-head"><span class="d-av" aria-hidden="true"><svg width="16" height="21" viewBox="0 0 24 32"><path d="M12 31C12 31 2 19.5 2 12a10 10 0 0 1 20 0c0 7.5-10 19-10 19z" fill="#ffffff"></path><circle cx="12" cy="12" r="3.5" fill="#121212"></circle></svg></span><div><b>MAPID Platform</b><span>Demo · scripted replies, real analysis</span></div><button type="button" class="d-new" id="d-new">New chat</button></div>
+<div class="d-log" id="d-log" aria-live="polite"></div>
+<form class="d-ask" id="d-form" novalidate>
+<label for="d-q" class="d-sr">Ask a question about the map</label>
+<textarea id="d-q" rows="2" placeholder="Ask about the map, e.g. which buildings are at risk of flooding?" aria-describedby="d-err"></textarea>
+<div class="d-askrow"><button type="button" class="d-ex" id="d-ex">Examples</button><span class="d-kb">Enter to send · Shift+Enter for a new line</span><button type="submit" class="d-send" id="d-send">Ask</button></div>
+</form>
+<p class="d-err" id="d-err" role="alert"></p>
+</div>
+<div class="d-mapcol">
+<div class="d-map" id="d-map" role="region" aria-label="Demo map"></div>
+<details class="d-layers"><summary id="d-lsum">Data sources</summary><div id="layers"></div>
+<label class="d-up" for="d-up">Upload GeoJSON</label><input id="d-up" type="file" accept=".geojson,.json,application/geo+json,application/json" class="d-sr"><p id="d-upmsg">Your file joins the accuracy check and the analysis.</p></details>
+<div class="d-foot"><p class="d-res" id="d-res" hidden></p><p class="d-cap" id="d-hint">Loading OpenStreetMap data…</p></div>
+</div>
+</div>
+</div>
+</section>

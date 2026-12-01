@@ -7,15 +7,20 @@ function render(k,f){list.innerHTML=keys.map(x=>{const on=x===k;return '<button 
  const d=DATA[k];ol.innerHTML=d.steps.map(s=>'<li style="list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start"><span style="font-size:18px;line-height:26px;font-weight:600;color:#1b659d">'+s.n+'</span><div><div style="font-size:18px;line-height:26px;font-weight:600">'+esc(s.title)+'</div><div style="font-size:15px;line-height:22px;color:#5c5c5c">'+esc(s.desc)+'</div></div></li>').join('');pre.textContent=d.code;cname.textContent=d.codeName;if(f)list.querySelector('[data-k='+k+']').focus()}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)render(b.dataset.k)});
 list.addEventListener('keydown',e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=keys.indexOf(b.dataset.k);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();render(keys[(i+(e.key==='ArrowRight'?1:3))%4],true)}});render('claude')}
-const form=$('#ea-form'),email=$('#ea-email'),msg=$('#ea-msg'),btn=$('#ea-btn');
+const form=$('#ea-form'),email=$('#ea-email'),msg=$('#ea-msg'),btn=$('#ea-btn'),via=$('#ea-via'),hp=$('#ea-website');
+MSG.fail='We could not save your signup. Please try again in a moment.';
+const trackLead=use=>{try{const p={form_id:'ea-form',lead_source:'early_access',use_case:use||''};if(typeof window.gtag==='function'){window.gtag('event','generate_lead',p)}else if(Array.isArray(window.dataLayer)){window.dataLayer.push(Object.assign({event:'generate_lead'},p))}}catch(_){}};
 if(form){email.addEventListener('input',()=>{msg.textContent='';email.setAttribute('aria-invalid','false')});
-form.addEventListener('submit',e=>{e.preventDefault();const v=email.value.trim();
+form.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;const v=email.value.trim();
  if(!v){msg.textContent=MSG.empty;email.setAttribute('aria-invalid','true');email.focus();return}
  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.textContent=MSG.bad;email.setAttribute('aria-invalid','true');email.focus();return}
- btn.disabled=true;btn.textContent=MSG.busy;
- // TODO: connect to the early access signup endpoint. This page only simulates sending.
- setTimeout(()=>{const box=document.createElement('div');box.setAttribute('role','status');box.tabIndex=-1;box.style.cssText='margin-top:16px;background:#1c1c1c;border-radius:20px;padding:28px 32px;max-width:560px;display:flex;flex-direction:column;gap:12px;align-items:center';
+ btn.disabled=true;btn.textContent=MSG.busy;msg.textContent='';
+ const use=via?via.value:'';let ok=false,err=MSG.fail;
+ try{const r=await fetch('/api/early-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,use:use,website:hp?hp.value:'',page:location.pathname})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true;if(!ok&&j.error)err=j.error}catch(_){}
+ if(!ok){msg.textContent=err;btn.disabled=false;btn.textContent=MSG.btn;return}
+ trackLead(use);
+ const box=document.createElement('div');box.setAttribute('role','status');box.tabIndex=-1;box.style.cssText='margin-top:16px;background:#1c1c1c;border-radius:20px;padding:28px 32px;max-width:560px;display:flex;flex-direction:column;gap:12px;align-items:center';
   box.innerHTML='<p style="margin:0;font-size:20px;line-height:28px;font-weight:600">Thanks, you are on the list.</p><p style="margin:0;font-size:15px;line-height:22px;color:#b5b5b5">We will send updates to <span style="color:#fff">'+esc(v)+'</span>.</p><button type="button" style="background:transparent;color:#6aa8d8;border:0;font-size:15px;font-weight:600;min-height:44px;text-decoration:underline;cursor:pointer">Register another email</button>';
   form.style.display='none';msg.style.display='none';form.parentNode.insertBefore(box,form);box.focus();
-  box.querySelector('button').onclick=()=>{box.remove();form.reset();form.style.display='';msg.style.display='';btn.disabled=false;btn.textContent=MSG.btn;email.focus()}},900)})}
+  box.querySelector('button').onclick=()=>{box.remove();form.reset();form.style.display='';msg.style.display='';btn.disabled=false;btn.textContent=MSG.btn;email.focus()}})}
 }

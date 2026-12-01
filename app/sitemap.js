@@ -1,0 +1,14 @@
+import { SITE_URL, PAGES } from '../lib/site';
+
+const FREQ = { home: 'weekly', howItWorks: 'monthly', dataAndApis: 'monthly', pricing: 'monthly', earlyAccess: 'monthly' };
+const PRIORITY = { home: 1, howItWorks: 0.8, dataAndApis: 0.6, pricing: 0.8, earlyAccess: 0.7 };
+
+export default function sitemap() {
+  const lastModified = new Date();
+  return Object.entries(PAGES).map(([key, page]) => ({
+    url: `${SITE_URL}${page.path}`,
+    lastModified,
+    changeFrequency: FREQ[key],
+    priority: PRIORITY[key],
+  }));
+}

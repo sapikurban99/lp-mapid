@@ -1,13 +1,16 @@
-# MAPID Platform — Next.js
+# MAPID Platform: Next.js landing site
 
-Recreation of the two source HTML pages as a Next.js App Router app. Markup, CSS and scripts are taken verbatim from the originals so the UI/UX (including the Leaflet demo map) stays identical.
+Marketing site for MAPID Platform, built with the Next.js App Router. The copy and styles come from the original HTML mockups in the repo root.
 
 ## Pages
 
-| Route | Source HTML |
+| Route | Content |
 | --- | --- |
-| `/` | `MAPID-Platform-Landing-Live-Demo (4).html` |
-| `/data-and-apis` | `MAPID-Platform-Data-and-APIs.html` |
+| `/` | Hero, live demo (MapLibre GL + MAPID basemap), three benefits, early access CTA |
+| `/how-it-works` | Five steps, what to ask, inputs and outputs, accuracy, outputs, skills, automations (plus Connect when enabled) |
+| `/data-and-apis` | Open data, self-hosted software and paid APIs |
+| `/pricing` | Pricing and FAQ (FAQPage JSON-LD) |
+| `/early-access` | Early access form, posts to `/api/early-access` |
 
 ## Run
 
@@ -19,9 +22,12 @@ npm run build && npm run start
 
 ## Structure
 
-- `app/globals.css` — all original styles (base, Leaflet, demo, skills, automations, data sources).
-- `content/*.html` — original `<body>` markup, with internal links rewritten to Next.js routes.
-- `public/scripts/*.js` — original inline scripts, served as static files and loaded in the original order by `components/ScriptRunner.js`.
-- `app/page.js`, `app/data-and-apis/page.js` — server components that render the markup.
+- `components/SiteHeader.js`, `components/SiteFooter.js`: shared header (with mobile menu) and footer on every page.
+- `components/Benefits.js`, `components/CtaBand.js`, `components/Subnav.js`: page pieces.
+- `content/sections/*.html`: section markup, composed per page with `loadSections()` from `lib/content.js`.
+- `lib/site.js`: site URL, page titles and descriptions, navigation. `lib/scripts.js`: which scripts each page loads.
+- `lib/flags.js`: `SHOW_SETUP_SECTION` turns the Connect section on `/how-it-works` back on.
+- `public/scripts/*.js`: original page scripts. Only `/` loads the demo (Helsinki data, MapLibre GL, Turf).
+- `app/globals.css`: all styles.
 
-The demo map needs internet access for the Google Fonts, Leaflet and Turf CDN assets, exactly like the source files.
+See `.env.example` for environment variables. The demo needs internet access for Google Fonts, MapLibre GL, Turf and the MAPID basemap.

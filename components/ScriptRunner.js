@@ -3,8 +3,8 @@
 import { useEffect } from 'react';
 
 /**
- * Loads the page's original scripts in order and cleans them up on navigation.
- * The scripts are the unmodified scripts from the source HTML files.
+ * Loads the page's scripts in order and cleans them up on navigation.
+ * Each entry is either a URL string or { src, integrity } for pinned CDN files.
  */
 export default function ScriptRunner({ scripts }) {
   useEffect(() => {
@@ -13,10 +13,15 @@ export default function ScriptRunner({ scripts }) {
 
     const run = (index) => {
       if (cancelled || index >= scripts.length) return;
-      const src = scripts[index];
+      const entry = scripts[index];
+      const { src, integrity } = typeof entry === 'string' ? { src: entry } : entry;
       const el = document.createElement('script');
       el.src = src;
       el.async = false;
+      if (integrity) {
+        el.integrity = integrity;
+        el.crossOrigin = 'anonymous';
+      }
       el.dataset.lpScript = 'true';
       el.onload = () => run(index + 1);
       el.onerror = () => run(index + 1);

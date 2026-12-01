@@ -1,9 +1,13 @@
 import './globals.css';
+import { SITE_URL, SITE_NAME, PAGES, pageMetadata } from '../lib/site';
+import SiteHeader from '../components/SiteHeader';
+import SiteFooter from '../components/SiteFooter';
 
 export const metadata = {
-  title: 'MAPID Platform: spatial AI you can just ask',
-  description:
-    'Ask in plain words. MAPID Platform runs the GIS, checks the accuracy and delivers the map, dashboard, command center or story map you need.',
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  ...pageMetadata(PAGES.home),
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {
@@ -16,7 +20,11 @@ export default function RootLayout({ children }) {
           href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }
