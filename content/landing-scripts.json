@@ -1,0 +1,8 @@
+[
+  "/scripts/landing-0.js",
+  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js",
+  "https://cdn.jsdelivr.net/npm/@turf/turf@7.1.0/turf.min.js",
+  "/scripts/landing-3.js",
+  "/scripts/landing-4.js",
+  "/scripts/landing-5.js"
+]
