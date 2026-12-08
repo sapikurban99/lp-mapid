@@ -1,19 +1,9 @@
-import { SHOW_SETUP_SECTION } from '../lib/flags';
-
-const EXPLORE = [
-  ['/', 'Home'],
+const PRODUCT = [
   ['/agent', 'Agent'],
-  ['/agent#outputs', 'Outputs'],
-  ['/agent#automations', 'Automations'],
   ['/mcp', 'MCP'],
-  ['/mcp#skills', 'Skills'],
-  ['/mcp#console', 'Console'],
   ['/how-it-works', 'How it works'],
-  ['/how-it-works#sumber', 'Inputs'],
-  ['/how-it-works#akurasi', 'Accuracy'],
   ['/pricing', 'Pricing'],
   ['/pricing#faq', 'FAQ'],
-  ['/data-and-apis', 'Data and APIs'],
 ];
 
 const MAPID = [
@@ -34,28 +24,21 @@ const list = (items) => (
 );
 
 export default function SiteFooter() {
-  const start = [['/early-access', 'Early access']];
-  if (SHOW_SETUP_SECTION) start.push(['/mcp#hubungkan', 'How to connect']);
-
   return (
     <footer className="site-footer">
       <div className="wrap">
         <div className="foot">
           <div className="foot-brand">
-            <a href="/" className="brand" aria-label="MAPID MCP home">
+            <div className="brand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/mapid-logo.png" alt="MAPID" width="112" height="24" />
               <span>MCP</span>
-            </a>
+            </div>
             <p>One spatial engine: an Agent, an MCP Server and a Console, built on the MAPID ecosystem.</p>
           </div>
           <div>
-            <p className="foot-h">Explore</p>
-            {list(EXPLORE)}
-          </div>
-          <div>
-            <p className="foot-h">Get started</p>
-            {list(start)}
+            <p className="foot-h">Product</p>
+            {list(PRODUCT)}
           </div>
           <div>
             <p className="foot-h">MAPID</p>
@@ -64,7 +47,6 @@ export default function SiteFooter() {
         </div>
         <div className="foot-base">
           <span>© 2026 PT Multi Areal Planing Indonesia (MAPID)</span>
-          <a href="https://mapid.co.id">mapid.co.id</a>
         </div>
       </div>
     </footer>
