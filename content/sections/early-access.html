@@ -4,8 +4,8 @@
 <p style="margin: 0; font-size: 18px; line-height: 28px; color: #b5b5b5; max-width: 560px">Access opens in stages. We will email you when it is your turn.</p>
 
 <form id="ea-form" class="form" novalidate style="margin-top: 16px">
-<div class="field"><label for="ea-email">Work email</label><input id="ea-email" class="input" type="email" autocomplete="email" placeholder="name@company.com" value="" aria-invalid="false" aria-describedby="ea-msg"></div>
-<div class="field"><label for="ea-via">How will you use it</label><select id="ea-via" class="input" value=""><option value="">Choose one</option><option value="agent">Agent (no coding)</option><option value="mcp">MCP Server (my own AI or app)</option><option value="console">Console (usage and billing)</option><option value="demo">I want a demo first</option></select></div>
+<div class="field"><label for="ea-email">Work email</label><input id="ea-email" class="input" type="email" autocomplete="email" placeholder="name@company.com" required aria-required="true" aria-invalid="false" aria-describedby="ea-email-err"><p id="ea-email-err" class="field-err" role="alert"></p></div>
+<div class="field"><label for="ea-via">How will you use it</label><select id="ea-via" class="input" required aria-required="true" aria-invalid="false" aria-describedby="ea-via-err"><option value="">Choose one</option><option value="agent">Agent (no coding)</option><option value="mcp">MCP Server (my own AI or app)</option><option value="console">Console (usage and billing)</option><option value="demo">I want a demo first</option></select><p id="ea-via-err" class="field-err" role="alert"></p></div>
 <div aria-hidden="true" style="position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden"><label for="ea-website">Leave this field empty</label><input id="ea-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
 <button id="ea-btn" type="submit" class="pill pill-ondark"  style="gap: 10px">
 Get early access</button>

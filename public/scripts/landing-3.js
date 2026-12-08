@@ -7,13 +7,20 @@ function render(k,f){list.innerHTML=keys.map(x=>{const on=x===k;return '<button 
  const d=DATA[k];ol.innerHTML=d.steps.map(s=>'<li style="list-style:none;display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start"><span style="font-size:18px;line-height:26px;font-weight:600;color:#1b659d">'+s.n+'</span><div><div style="font-size:18px;line-height:26px;font-weight:600">'+esc(s.title)+'</div><div style="font-size:15px;line-height:22px;color:#5c5c5c">'+esc(s.desc)+'</div></div></li>').join('');pre.textContent=d.code;cname.textContent=d.codeName;if(f)list.querySelector('[data-k='+k+']').focus()}
 list.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)render(b.dataset.k)});
 list.addEventListener('keydown',e=>{const b=e.target.closest('[data-k]');if(!b)return;const i=keys.indexOf(b.dataset.k);if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();render(keys[(i+(e.key==='ArrowRight'?1:3))%4],true)}});render('claude')}
-const form=$('#ea-form'),email=$('#ea-email'),msg=$('#ea-msg'),btn=$('#ea-btn'),via=$('#ea-via'),hp=$('#ea-website');
+const form=$('#ea-form'),email=$('#ea-email'),msg=$('#ea-msg'),btn=$('#ea-btn'),via=$('#ea-via'),hp=$('#ea-website'),emailErr=$('#ea-email-err'),viaErr=$('#ea-via-err');
 MSG.fail='We could not save your signup. Please try again in a moment.';
+MSG.use='Choose how you will use it.';
+const setField=(el,errEl,text)=>{if(!el||!errEl)return;errEl.textContent=text||'';el.setAttribute('aria-invalid',text?'true':'false')};
 const trackLead=use=>{try{const p={form_id:'ea-form',lead_source:'early_access',use_case:use||''};if(typeof window.gtag==='function'){window.gtag('event','generate_lead',p)}else if(Array.isArray(window.dataLayer)){window.dataLayer.push(Object.assign({event:'generate_lead'},p))}}catch(_){}};
-if(form){email.addEventListener('input',()=>{msg.textContent='';email.setAttribute('aria-invalid','false')});
-form.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;const v=email.value.trim();
- if(!v){msg.textContent=MSG.empty;email.setAttribute('aria-invalid','true');email.focus();return}
- if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){msg.textContent=MSG.bad;email.setAttribute('aria-invalid','true');email.focus();return}
+if(form){email.addEventListener('input',()=>{setField(email,emailErr,'');msg.textContent=''});
+ if(via)via.addEventListener('change',()=>{setField(via,viaErr,'');msg.textContent=''});
+form.addEventListener('submit',async e=>{e.preventDefault();if(btn.disabled)return;const v=email.value.trim();const useNow=via?via.value:'';let first=null;
+ if(!v){setField(email,emailErr,MSG.empty);first=email}
+ else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){setField(email,emailErr,MSG.bad);first=email}
+ else setField(email,emailErr,'');
+ if(via&&!useNow){setField(via,viaErr,MSG.use);first=first||via}
+ else if(via)setField(via,viaErr,'');
+ if(first){msg.textContent='';first.focus();return}
  btn.disabled=true;btn.textContent=MSG.busy;msg.textContent='';
  const use=via?via.value:'';let ok=false,err=MSG.fail;
  try{const r=await fetch('/api/early-access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:v,use:use,website:hp?hp.value:'',page:location.pathname})});const j=await r.json().catch(()=>({}));ok=r.ok&&j.ok===true;if(!ok&&j.error)err=j.error}catch(_){}
