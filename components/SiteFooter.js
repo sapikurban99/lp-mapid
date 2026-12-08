@@ -2,15 +2,15 @@ import { SHOW_SETUP_SECTION } from '../lib/flags';
 
 const EXPLORE = [
   ['/', 'Home'],
-  ['/#demo', 'Agent'],
-  ['/#mcp', 'MCP'],
-  ['/#console', 'Console'],
+  ['/agent', 'Agent'],
+  ['/agent#outputs', 'Outputs'],
+  ['/agent#automations', 'Automations'],
+  ['/mcp', 'MCP'],
+  ['/mcp#skills', 'Skills'],
+  ['/mcp#console', 'Console'],
   ['/how-it-works', 'How it works'],
-  ['/how-it-works#tanya', 'What to ask'],
-  ['/how-it-works#skills', 'Skills'],
-  ['/how-it-works#automations', 'Automations'],
+  ['/how-it-works#sumber', 'Inputs'],
   ['/how-it-works#akurasi', 'Accuracy'],
-  ['/#outputs', 'Outputs'],
   ['/pricing', 'Pricing'],
   ['/pricing#faq', 'FAQ'],
   ['/data-and-apis', 'Data and APIs'],
@@ -35,7 +35,7 @@ const list = (items) => (
 
 export default function SiteFooter() {
   const start = [['/early-access', 'Early access']];
-  if (SHOW_SETUP_SECTION) start.push(['/how-it-works#hubungkan', 'How to connect']);
+  if (SHOW_SETUP_SECTION) start.push(['/mcp#hubungkan', 'How to connect']);
 
   return (
     <footer className="site-footer">

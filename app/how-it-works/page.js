@@ -1,42 +1,28 @@
-import ScriptRunner from '../../components/ScriptRunner';
 import JsonLd from '../../components/JsonLd';
 import CtaBand from '../../components/CtaBand';
 import Subnav from '../../components/Subnav';
 import { loadSections } from '../../lib/content';
-import { SHOW_SETUP_SECTION } from '../../lib/flags';
 import { PAGES, pageMetadata } from '../../lib/site';
-import { SKILLS_SCRIPTS, FORM_SCRIPTS } from '../../lib/scripts';
 import { graph, organization } from '../../lib/jsonld';
 
 export const metadata = pageMetadata(PAGES.howItWorks);
 
 const SUBNAV = [
-  ['#tanya', 'What to ask'],
-  ['#sumber', 'Inputs and outputs'],
+  ['#cara-kerja', 'Five steps'],
+  ['#sumber', 'Inputs'],
   ['#akurasi', 'Accuracy'],
-  ['#outputs', 'Outputs'],
-  ['#skills', 'Skills'],
-  ['#automations', 'Automations'],
-  ['#mcp', 'MCP'],
-  ['#hubungkan', 'Connect'],
-  ['#console', 'Console'],
 ];
 
 export default function HowItWorksPage() {
-  const sections = ['ask', 'sources', 'accuracy', 'outputs', 'skills', 'automations', 'mcp', 'connect', 'console'];
-  const subnav = SUBNAV;
-  const scripts = SHOW_SETUP_SECTION ? [...SKILLS_SCRIPTS, ...FORM_SCRIPTS] : SKILLS_SCRIPTS;
-
   return (
     <>
       <JsonLd data={graph([organization()])} />
       <main id="main">
         <div dangerouslySetInnerHTML={{ __html: loadSections(['steps']) }} />
-        <Subnav label="On this page" items={subnav} />
-        <div dangerouslySetInnerHTML={{ __html: loadSections(sections) }} />
+        <Subnav label="On this page" items={SUBNAV} />
+        <div dangerouslySetInnerHTML={{ __html: loadSections(['sources', 'accuracy']) }} />
         <CtaBand />
       </main>
-      <ScriptRunner scripts={scripts} />
     </>
   );
 }
