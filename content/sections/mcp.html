@@ -1,0 +1,47 @@
+<section id="mcp" class="sec" aria-labelledby="mcp-title" style="background: #f4f4f4">
+<div class="wrap">
+<div style="max-width: 780px; margin-bottom: 48px"><p class="label" style="color: #5c5c5c"><svg aria-hidden="true" width="12" height="16" viewBox="0 0 24 32" style="flex: none"><path d="M12 31C12 31 2 19.5 2 12a10 10 0 0 1 20 0c0 7.5-10 19-10 19z" fill="#1b659d" stroke="#1b659d" stroke-width="1.5"></path><circle cx="12" cy="12" r="3.5" fill="#ffffff"></circle></svg>MCP Server</p><h2 id="mcp-title" class="h-sec">The spatial backend, open to developers.</h2><p class="lead">Every MAPID product, ready for any AI. Everything the Agent can do, your AI and apps can call as tools: connectors, 21 spatial skills, accuracy checks and output builders. Keys, docs and usage live in the Console.</p></div>
+<div class="m-mcp">
+<div class="m-code">
+<p class="m-codeh">Add MAPID to your MCP client</p>
+<pre><code>{
+  "mcpServers": {
+    "mapid": {
+      "url": "[MCP server URL]",
+      "headers": {
+        "Authorization": "Bearer [API key from the Console]"
+      }
+    }
+  }
+}</code></pre>
+<p class="m-codeh">Then your AI calls a tool</p>
+<pre><code>service_area_check({
+  "origin": [106.8272, -6.1754],
+  "minutes": 15,
+  "mode": "drive"
+})
+<span class="m-cm">// returns GeoJSON, people reached, method, confidence</span></code></pre>
+</div>
+<div class="m-tools">
+<div class="m-tg"><h3><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.785 6l8.215 8.215l-2.054 2.054a5.81 5.81 0 1 1 -8.215 -8.215l2.054 -2.054" />
+  <path d="M4 20l3.5 -3.5" />
+  <path d="M15 4l-3.5 3.5" />
+  <path d="M20 9l-3.5 3.5" /></svg>Connect</h3><ul><li><code>read_mapid</code><span>MAPID data, Maps (basemap, routing), GEO MAPID layers</span></li><li><code>connect_source</code><span>Files, Postgres, S3, Google Sheets, live feeds</span></li><li><code>read_open_data</code><span>OSM, Overture, WorldPop, Sentinel and more</span></li></ul></div>
+<div class="m-tg"><h3><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5l-3 -1.5l-6 3v-13l6 -3l6 3l6 -3v7.5" />
+  <path d="M9 4v13" />
+  <path d="M15 7v5.5" />
+  <path d="M21.121 20.121a3 3 0 1 0 -4.242 0c.418 .419 1.125 1.045 2.121 1.879c1.051 -.89 1.759 -1.516 2.121 -1.879" />
+  <path d="M19 18v.01" /></svg>Analyze</h3><ul><li><code>site_scout</code><span>Rank candidate sites</span></li><li><code>service_area_check</code><span>Who you reach in N minutes</span></li><li><code>hazard_exposure</code><span>What sits in a hazard zone</span></li><li class="m-more"><a href="#skills">All 21 skills</a></li></ul></div>
+<div class="m-tg"><h3><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" />
+  <path d="M15 19l2 2l4 -4" /></svg>Check</h3><ul><li><code>validate_data</code><span>CRS, geometry, duplicates, swapped coordinates</span></li><li><code>confidence_score</code><span>Score, sources and limits of a result</span></li></ul></div>
+<div class="m-tg"><h3><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v4a1 1 0 0 0 1 1h4" />
+  <path d="M5 12v-7a2 2 0 0 1 2 -2h7l5 5v4" />
+  <path d="M5 18h1.5a1.5 1.5 0 0 0 0 -3h-1.5v6" />
+  <path d="M17 18h2" />
+  <path d="M20 15h-3v6" />
+  <path d="M11 15v6h1a2 2 0 0 0 2 -2v-2a2 2 0 0 0 -2 -2h-1" /></svg>Build</h3><ul><li><code>make_webgis</code><span>Shareable web map link</span></li><li><code>make_report</code><span>PDF report</span></li><li><code>make_dashboard</code><span>Live dashboard</span></li></ul></div>
+<p class="m-cap" style="margin: 0">Tool names are planned and may change.</p>
+</div>
+</div>
+</div>
+</section>

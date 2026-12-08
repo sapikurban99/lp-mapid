@@ -14,15 +14,17 @@ const SUBNAV = [
   ['#tanya', 'What to ask'],
   ['#sumber', 'Inputs and outputs'],
   ['#akurasi', 'Accuracy'],
-  ['#output', 'Outputs'],
+  ['#outputs', 'Outputs'],
   ['#skills', 'Skills'],
   ['#automations', 'Automations'],
+  ['#mcp', 'MCP'],
+  ['#hubungkan', 'Connect'],
+  ['#console', 'Console'],
 ];
 
 export default function HowItWorksPage() {
-  const sections = ['ask', 'sources', 'accuracy', 'outputs', 'skills', 'automations'];
-  if (SHOW_SETUP_SECTION) sections.push('connect');
-  const subnav = SHOW_SETUP_SECTION ? [...SUBNAV, ['#hubungkan', 'Connect']] : SUBNAV;
+  const sections = ['ask', 'sources', 'accuracy', 'outputs', 'skills', 'automations', 'mcp', 'connect', 'console'];
+  const subnav = SUBNAV;
   const scripts = SHOW_SETUP_SECTION ? [...SKILLS_SCRIPTS, ...FORM_SCRIPTS] : SKILLS_SCRIPTS;
 
   return (

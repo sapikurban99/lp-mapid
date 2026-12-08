@@ -10,7 +10,7 @@ const EXPLORE = [
   ['/how-it-works#skills', 'Skills'],
   ['/how-it-works#automations', 'Automations'],
   ['/how-it-works#akurasi', 'Accuracy'],
-  ['/how-it-works#output', 'Outputs'],
+  ['/#outputs', 'Outputs'],
   ['/pricing', 'Pricing'],
   ['/pricing#faq', 'FAQ'],
   ['/data-and-apis', 'Data and APIs'],
