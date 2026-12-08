@@ -372,7 +372,8 @@ main [id]{scroll-margin-top:88px}
 .benefit h3{margin:0;font-size:22px;line-height:30px;font-weight:600;letter-spacing:-.01em}
 .benefit p{margin:0;font-size:16px;line-height:25px;color:#5c5c5c;flex:1}
 .benefit a{font-size:15px;font-weight:600;color:#1b659d;text-underline-offset:4px;min-height:32px;display:inline-flex;align-items:center}
-.benefits-more{margin:40px 0 0}
+.benefit-note{margin:0;font-size:14px;line-height:20px;color:#121212;font-weight:600}
+.benefits-more{margin:40px 0 0;max-width:760px;font-size:15px;line-height:23px;color:#5c5c5c}
 .benefits-more .pill{width:auto}
 .subnav{background:#ffffff;border-bottom:1px solid #ababab4d}
 .subnav ul{list-style:none;margin:0;padding:16px 0;display:flex;gap:8px;flex-wrap:wrap}

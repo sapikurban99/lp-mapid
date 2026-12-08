@@ -8,7 +8,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/;
-const USE_CASES = new Set(['', 'geo', 'agent', 'api', 'demo']);
+const USE_CASES = new Set(['', 'agent', 'mcp', 'console', 'demo', 'geo', 'api']);
 
 const json = (body, status = 200) => NextResponse.json(body, { status });
 
@@ -38,7 +38,7 @@ export async function POST(request) {
     email,
     use_case: USE_CASES.has(useCase) ? useCase : '',
     page: typeof body.page === 'string' ? body.page.slice(0, 200) : '',
-    source: 'mapid-platform-landing',
+    source: 'mapid-mcp-landing',
     submitted_at: new Date().toISOString(),
     user_agent: (request.headers.get('user-agent') || '').slice(0, 300),
     referer: (request.headers.get('referer') || '').slice(0, 300),

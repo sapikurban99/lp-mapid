@@ -4,7 +4,7 @@ export default function CtaBand() {
     <section className="vcta ondark cta-band" aria-labelledby="cta-band-title">
       <div className="wrap cta-band-inner">
         <h2 id="cta-band-title" className="cta-band-title">
-          Get early access to MAPID Platform.
+          Get early access to MAPID MCP.
         </h2>
         <p className="cta-band-lead">Access opens in stages. We will email you when it is your turn.</p>
         <a className="pill pill-ondark" href="/early-access">

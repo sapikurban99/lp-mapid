@@ -2,7 +2,9 @@ import { SHOW_SETUP_SECTION } from '../lib/flags';
 
 const EXPLORE = [
   ['/', 'Home'],
-  ['/#demo', 'Live demo'],
+  ['/#demo', 'Agent'],
+  ['/#mcp', 'MCP'],
+  ['/#console', 'Console'],
   ['/how-it-works', 'How it works'],
   ['/how-it-works#tanya', 'What to ask'],
   ['/how-it-works#skills', 'Skills'],
@@ -40,12 +42,12 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="foot">
           <div className="foot-brand">
-            <a href="/" className="brand" aria-label="MAPID Platform home">
+            <a href="/" className="brand" aria-label="MAPID MCP home">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/mapid-logo.png" alt="MAPID" width="112" height="24" />
-              <span>Platform</span>
+              <span>MCP</span>
             </a>
-            <p>Spatial AI you can ask in plain words: accurate and generative.</p>
+            <p>One spatial engine: an Agent, an MCP Server and a Console, built on the MAPID ecosystem.</p>
           </div>
           <div>
             <p className="foot-h">Explore</p>

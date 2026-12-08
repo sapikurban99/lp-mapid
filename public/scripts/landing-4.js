@@ -184,7 +184,7 @@ const FOLLOW={around:[1,2],reach:[0,3],best:[3,4],flood:[5,2],combine:[7,0],comp
 function sugList(idx,head){return (head?`<p class="d-sugs-h">${esc(head)}</p>`:'')+`<div class="d-sugs">${idx.map(i=>`<button type="button" data-i="${i}"><span>${esc(SUGG[i])}</span><small>${esc(SICON[i])}</small></button>`).join('')}</div>`}
 log.addEventListener('click',e=>{const b=e.target.closest('.d-sugs [data-i]');if(b&&!busy)ask(SUGG[b.dataset.i])});
 $('#d-ex').addEventListener('click',()=>{if(busy)return;add(sugList([0,1,2,3,4,5,6,7,8],'All example questions'),'d-bot')});
-function welcome(){log.innerHTML='';add('<p>Hi, I am the MAPID Platform demo. Ask me about this map in plain words. I will show my plan, check the data, then answer.</p>'+sugList([0,2,3,8],'Try one of these'),'d-bot')}
+function welcome(){log.innerHTML='';add('<p>Hi, I am the MAPID Agent demo. Ask me about this map in plain words. I will show my plan, check the data, then answer.</p>'+sugList([0,2,3,8],'Try one of these'),'d-bot')}
 $('#d-new').addEventListener('click',()=>{if(busy)return;clearInterval(camTimer);result.clearLayers();setRes('');welcome();$('#d-q').focus()});
 function setRes(t){const r=$('#d-res');if(!t){r.hidden=true;return}r.hidden=false;r.innerHTML='<i></i>'+esc(t)}
 $('#d-form').addEventListener('submit',e=>{e.preventDefault();const q=$('#d-q').value.trim();if(!q){$('#d-err').textContent='Type a question first.';$('#d-q').setAttribute('aria-invalid','true');$('#d-q').focus();return}if(busy)return;$('#d-q').value='';ask(q)});
