@@ -36,6 +36,7 @@ const tip=new ML.Popup({closeButton:false,closeOnClick:false,className:'d-tip',o
 map.on('mousemove',e=>{const ids=[...TIPS].flatMap(i=>[i+'-c',i+'-f',i+'-l']).filter(i=>map.getLayer(i));const hit=ids.length?map.queryRenderedFeatures(e.point,{layers:ids}).find(x=>x.properties._tip):null;cv.style.cursor=hit?'pointer':'';if(hit)tip.setLngLat(e.lngLat).setText(hit.properties._tip).addTo(map);else tip.remove()});
 cv.addEventListener('mouseleave',()=>tip.remove());
 let fitted=false;const fill=()=>{const [w,s,e,n]=OSM.bbox,c=map.getContainer(),W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;map.jumpTo({center:[(w+e)/2,(s+n)/2]});const a=map.project([w,n]),b=map.project([e,s]),pw=Math.abs(b.x-a.x),ph=Math.abs(b.y-a.y);if(!pw||!ph)return;map.jumpTo({zoom:map.getZoom()+Math.log2(Math.max(W/pw,H/ph))-.25})};new ResizeObserver(()=>{map.resize();if(OSM&&styleOk&&!fitted){fill();}}).observe(document.getElementById('d-map'));
+window.mapidFitMap=()=>{map.resize();if(OSM&&styleOk){fill();fitted=true}};
 new IntersectionObserver((en,ob)=>{if(en[0].isIntersecting&&OSM){map.resize();fill();fitted=true;ob.disconnect()}},{threshold:.2}).observe(document.getElementById('d-map'));
 let OSM,G,over={},result=group(),focus,focusLL=null,camTimer=null,busy=false;
 const CATC={food:'#c2410c',retail:'#7c3aed',service:'#0f766e',health:'#be123c',education:'#a16207',parking:'#475569',transport:'#0369a1',culture:'#9d174d'};
@@ -179,7 +180,7 @@ async function typeInto(el,text){if(reduce){el.textContent=text;return}const w=t
 
 const SICON=['customer_profile_map','service_area_check','site_scout','hazard_exposure','live_ops_monitor','board_story','dissolve','kpi_map_dashboard','automation'];
 const SKILL={best:'site_scout',reach:'service_area_check',flood:'hazard_exposure',live:'live_ops_monitor',around:'customer_profile_map',compare:'kpi_map_dashboard'};
-window.mapidAsk=q=>{const d=document.getElementById('demo');d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>{if(!busy)ask(q)},reduce?0:500)};
+window.mapidAsk=q=>{if(window.mapidShowProduct)window.mapidShowProduct('agent');const d=document.getElementById('demo');d.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});setTimeout(()=>{if(!busy)ask(q)},reduce?0:500)};
 const FOLLOW={around:[1,2],reach:[0,3],best:[3,4],flood:[5,2],combine:[7,0],compare:[6,4],live:[3,0]};
 function sugList(idx,head){return (head?`<p class="d-sugs-h">${esc(head)}</p>`:'')+`<div class="d-sugs">${idx.map(i=>`<button type="button" data-i="${i}"><span>${esc(SUGG[i])}</span><small>${esc(SICON[i])}</small></button>`).join('')}</div>`}
 log.addEventListener('click',e=>{const b=e.target.closest('.d-sugs [data-i]');if(b&&!busy)ask(SUGG[b.dataset.i])});
@@ -198,7 +199,7 @@ async function ask(q){
  if(/\bevery\b|setiap|tiap (hari|minggu|bulan|senin)|daily|weekly|monthly|schedule|jadwal|cron|automat/i.test(q)){await schedule(q,bot);done();return}
  const it=INTENTS.find(i=>i.re.test(q));
  if(!it){bot.innerHTML='<p></p>';await typeInto(bot.firstChild,/change|berubah/i.test(q)?'"What changed" needs two satellite images from different dates, so it is not in this demo yet. Try one of the suggestions below.':'I cannot answer that one in this demo yet. I can tell you what is around a point, what you can reach on foot, the best spots for a new site, flood risk and live camera counts, and I can combine or compare areas.');bot.insertAdjacentHTML('beforeend',sugList([0,2,3],'Try one of these'));done();return}
- const out=/story/i.test(q)?'story':/command|cctv|live/i.test(q)?'command':/dashboard/i.test(q)?'dashboard':/\bmap\b|peta/i.test(q)?'map':it.out;
+ const out=/story/i.test(q)?'story':/pdf|report/i.test(q)?'pdf':/command|cctv|live/i.test(q)?'command':/dashboard/i.test(q)?'dashboard':/\bmap\b|peta/i.test(q)?'map':it.out;
  result.clearLayers();
  const res=SK[it.k](q);
  const uses=res.uses.map(k=>k==='upload'?D.upload&&check(D.uploadName,D.upload):check(LABEL[k],D[k])).filter(Boolean);
@@ -214,9 +215,9 @@ async function ask(q){
  const acc=document.createElement('div');acc.className='d-card';acc.innerHTML='<h4>Accuracy check</h4>';bot.appendChild(acc);
  for(const l of lines){const r=document.createElement('div');r.className='d-step';r.style.gridTemplateColumns='minmax(0,1fr)';r.innerHTML=`<span><span class="d-badge ${l[0]}">${l[1]}</span>${esc(l[2])}</span>`;acc.appendChild(r);log.scrollTop=log.scrollHeight;await wait(220)}
  const cf=document.createElement('div');cf.className='d-conf';cf.innerHTML=`Confidence <span class="d-badge ${lvl[1]}">${lvl[0]} · ${Math.max(0,score)}/100</span>${esc(res.method)}`;acc.appendChild(cf);
- res.draw();setRes(it.name+(res.params?' · '+res.params:''));bot.querySelector('.d-status').remove();
+ res.draw();res.title=it.name;setRes(it.name+(res.params?' · '+res.params:''));bot.querySelector('.d-status').remove();
  const p=document.createElement('p');bot.appendChild(p);await typeInto(p,SAY[it.k](res));
- const sw=document.createElement('div');sw.className='d-toggle';sw.setAttribute('aria-label','Show the result as');sw.innerHTML=[['map','Map'],['dashboard','Dashboard'],['command','Command center'],['story','Story map']].map(t=>`<button type="button" class="d-pill" data-t="${t[0]}" aria-pressed="${t[0]===out}">${t[1]}</button>`).join('');bot.appendChild(sw);
+ const sw=document.createElement('div');sw.className='d-toggle';sw.setAttribute('aria-label','Show the result as');sw.innerHTML=[['map','Map'],['dashboard','Dashboard'],['pdf','PDF'],['command','Command center'],['story','Story map']].map(t=>`<button type="button" class="d-pill" data-t="${t[0]}" aria-pressed="${t[0]===out}">${t[1]}</button>`).join('');bot.appendChild(sw);
  const box=document.createElement('div');bot.appendChild(box);
  sw.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.t,res,box)});
  render(out,res,box);bot.insertAdjacentHTML('beforeend',sugList([...(FOLLOW[it.k]||[]),0,2,4].filter((i,j,arr)=>SUGG[i]!==q&&arr.indexOf(i)===j).slice(0,2),'Ask next'));done();
@@ -243,6 +244,7 @@ async function schedule(q,bot){
 function done(){busy=false;$('#d-send').disabled=false;log.scrollTop=log.scrollHeight}
 function render(t,r,box){clearInterval(camTimer);
  if(t==='map'){box.innerHTML=`<p class="d-note">Drawn on the map${r.fc?`: ${r.fc.features.length} features`:''}. In the full platform you open it in GEO MAPID or export it to QGIS, ArcGIS or Excel.</p>`}
+ if(t==='pdf'){const nums=r.kpis.slice(0,3);box.innerHTML=`<article class="d-pdf"><div class="d-pdf-h"><span>MAPID MCP · Sample data</span><span>8 Dec 2026</span></div><h5>${esc(r.title||'Analysis report')}</h5><div class="d-pdf-k">${nums.map(k=>`<div><span>${esc(k[0])}</span><b>${esc(typeof k[1]==='number'?fmt(k[1]):k[1])}</b></div>`).join('')}</div><p>${esc(r.method||'')}</p><p class="d-pdf-f">Page 1 of 2</p></article>`}
  if(t==='dashboard'){if(!r.kpis.length){box.innerHTML='<p class="d-note">This is live data. Switch to Command center.</p>';return}const mx=Math.max(1,...r.bars.map(b=>b[1]));
   box.innerHTML=`<div class="d-kpis">${r.kpis.map(k=>`<div class="d-kpi"><span>${esc(k[0])}</span><b>${esc(typeof k[1]==='number'?fmt(k[1]):k[1])}</b></div>`).join('')}</div>${r.bars.length?`<div class="d-bars">${r.bars.map(b=>`<div class="d-bar"><span>${esc(b[0])}</span><div><i style="width:${100*b[1]/mx}%"></i></div><em>${fmt(b[1])}</em></div>`).join('')}</div>`:''}`}
  if(t==='command'){ensureLayer('cctv');const cams=D.cctv.features.map(f=>({n:f.properties.name,b:f.properties.base,v:0,c:f.geometry.coordinates}));const camFc=()=>turf.featureCollection(cams.map(c=>turf.point(c.c,{name:c.n,v:c.v})));const mk=result.add(geo(camFc(),{point:f=>({radius:f.properties.v?6+f.properties.v/12:8,color:'#fff',weight:2,fillColor:f.properties.v>70?'#c62828':'#1e7a3c',fillOpacity:1}),tip:f=>f.properties.name}));

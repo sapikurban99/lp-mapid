@@ -1,6 +1,6 @@
 const PRODUCT = [
-  ['/agent', 'Agent'],
-  ['/mcp', 'MCP'],
+  ['/playground#agent', 'Agent'],
+  ['/playground#mcp', 'MCP'],
   ['/playground', 'Playground'],
   ['/how-it-works', 'How it works'],
   ['/pricing', 'Pricing'],

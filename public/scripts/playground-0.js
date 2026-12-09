@@ -8,12 +8,31 @@
     });
   }
 
-  function showProduct(name) {
+  function showProduct(name, fromHash) {
     select(root.querySelectorAll('.pg-product'), 'data-product', name);
     root.querySelectorAll('[data-product-panel]').forEach(function (panel) {
       panel.hidden = panel.getAttribute('data-product-panel') !== name;
     });
+    if (!fromHash) {
+      var hash = name === 'agent' ? '#agent' : name === 'mcp' ? '#mcp' : '';
+      var next = location.pathname + location.search + hash;
+      if (location.pathname + location.search + location.hash !== next) {
+        history.replaceState(null, '', next);
+      }
+    }
+    if (name === 'agent' && window.mapidFitMap) {
+      requestAnimationFrame(function () { window.mapidFitMap(); });
+    }
   }
+
+  function productFromHash() {
+    var h = location.hash;
+    if (h === '#agent' || h === '#demo' || h === '#outputs' || h === '#automations') return 'agent';
+    if (h === '#mcp' || h === '#skills' || h === '#console' || h === '#hubungkan') return 'mcp';
+    return '';
+  }
+
+  window.mapidShowProduct = showProduct;
 
   function showScreen(panel, name) {
     select(panel.querySelectorAll('[data-screen]'), 'data-screen', name);
@@ -58,5 +77,12 @@
       if (go) showScreen(panel, go);
       showOutput(panel, btn.getAttribute('data-output'));
     });
+  });
+
+  var initial = productFromHash();
+  if (initial) showProduct(initial, true);
+  window.addEventListener('hashchange', function () {
+    var next = productFromHash();
+    if (next) showProduct(next, true);
   });
 })();
