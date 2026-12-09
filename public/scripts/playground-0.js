@@ -36,10 +36,27 @@
     });
   });
 
+  function showOutput(panel, name) {
+    select(panel.querySelectorAll('[role="tab"][data-output]'), 'data-output', name);
+    panel.querySelectorAll('[data-output-panel]').forEach(function (view) {
+      view.hidden = view.getAttribute('data-output-panel') !== name;
+    });
+  }
+
   root.querySelectorAll('[data-go]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var panel = btn.closest('[data-product-panel]');
       if (panel) showScreen(panel, btn.getAttribute('data-go'));
+    });
+  });
+
+  root.querySelectorAll('[data-output]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var panel = btn.closest('[data-product-panel]');
+      if (!panel) return;
+      var go = btn.getAttribute('data-go');
+      if (go) showScreen(panel, go);
+      showOutput(panel, btn.getAttribute('data-output'));
     });
   });
 })();

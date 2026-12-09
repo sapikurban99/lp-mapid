@@ -631,8 +631,30 @@ main [id]{scroll-margin-top:88px}
 .proto-status{margin:12px 0 0;font-size:14px;font-weight:600}
 .proto-pre{margin:12px 0 0;background:#121212;color:#e6e6e6;border-radius:16px;padding:16px;overflow-x:auto;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;line-height:20px;white-space:pre-wrap}
 .proto-cost{margin:12px 0 0;font-size:28px;line-height:34px;font-weight:600}
+.proto-out{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
+.proto-out button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:transparent;color:#5c5c5c;font:600 14px Figtree,Arial,sans-serif;cursor:pointer}
+.proto-out button[aria-selected="true"]{background:#e8f1f8;color:#1b659d}
+.proto-paper{max-width:440px;margin-top:16px;background:#ffffff;border:1px solid #ababab4d;border-radius:12px;padding:20px}
+.proto-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.proto-stats div{background:#f4f4f4;border-radius:12px;padding:12px}
+.proto-stats b{display:block;font-size:22px;line-height:28px}
+.proto-stats span{display:block;margin-top:2px;font-size:12px;line-height:16px;color:#5c5c5c}
+.proto-paper .proto-stats div{background:#f4f4f4}
+.proto-webgis{margin-top:16px}
+.proto-legend{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:14px;line-height:20px}
+.proto-swatch{width:12px;height:12px;border-radius:4px;display:inline-block}
+.proto-swatch-flood{background:#1b659d}
+.proto-swatch-bldg{background:#121212}
+.proto-big{margin:16px 0 0;font-size:48px;line-height:52px;font-weight:600}
+.proto-line{margin:8px 0 0;font-size:16px;line-height:24px}
+.proto-answer-map{max-width:280px;margin-top:12px}
+.proto-projects{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
+.proto-proj{display:flex;align-items:center;gap:12px;background:#f4f4f4;border-radius:12px;padding:12px}
+.proto-proj b{display:block;font-size:15px;line-height:22px}
+.proto-proj span{display:block;color:#5c5c5c;font-size:13px;line-height:18px}
+.proto-main .proto-thumb{width:64px;height:48px;flex:none;border-radius:8px}
 @media (max-width:800px){
-.proto-body,.proto-split,.proto-kpis,.proto-cards{grid-template-columns:minmax(0,1fr)}
+.proto-body,.proto-split,.proto-kpis,.proto-cards,.proto-stats{grid-template-columns:minmax(0,1fr)}
 .proto-side{flex-direction:row;overflow-x:auto}
 .proto-side button{white-space:nowrap}
 .proto-sample{margin-left:0}

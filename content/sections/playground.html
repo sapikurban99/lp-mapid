@@ -172,7 +172,7 @@
 </svg>
 <p class="proto-sub">Sample data. 194 buildings touch the flood zone, 17.4 ha. Sources: OSM (ODbL), flood zone v2.</p>
 <div class="proto-chips">
-<button type="button" data-go="output">Make a dashboard</button>
+<button type="button" data-go="output" data-output="dashboard">Make a dashboard</button>
 <button type="button" data-go="share">Share with my team</button>
 <button type="button" data-go="automations">Run this every Monday</button>
 </div>
@@ -181,13 +181,68 @@
 </div>
 <div data-screen-panel="output" hidden>
 <p class="proto-h">Output</p>
-<p class="proto-sub">WebGIS, dashboard, PDF, or answer only. This view is the PDF. Version 2.</p>
-<div class="proto-card proto-doc">
-<p class="proto-kicker">MAPID MCP · Analysis report · 8 Dec 2026</p>
-<p class="proto-h2">Flood exposure, south shore</p>
-<p>194 buildings · 40% of area · 17.4 ha</p>
-<p>1. Findings. 2. Method. 3. Confidence and limits.</p>
-<p class="proto-sub">Sample data. Confidence High · 86/100.</p>
+<p class="proto-sub">Pick a PDF, a dashboard, a WebGIS map, or a short answer.</p>
+<div class="proto-out" role="tablist" aria-label="Output type">
+<button type="button" role="tab" data-output="pdf" aria-selected="true">PDF</button>
+<button type="button" role="tab" data-output="dashboard" aria-selected="false">Dashboard</button>
+<button type="button" role="tab" data-output="webgis" aria-selected="false">WebGIS</button>
+<button type="button" role="tab" data-output="answer" aria-selected="false">Answer</button>
+</div>
+<div data-output-panel="pdf">
+<article class="proto-paper">
+<p class="proto-kicker">8 Dec 2026</p>
+<h3 class="proto-h2">Flood exposure, south shore</h3>
+<svg viewBox="0 0 320 160" role="img" aria-label="Sample flood map on the report.">
+<rect width="320" height="160" fill="#f4f4f4"></rect>
+<path d="M24 130 L70 100 L130 112 L190 78 L260 96 L246 140 L80 146 Z" fill="#1b659d" fill-opacity=".35" stroke="#1b659d" stroke-width="2"></path>
+<circle cx="110" cy="122" r="4" fill="#121212"></circle>
+<circle cx="158" cy="110" r="4" fill="#121212"></circle>
+<circle cx="204" cy="100" r="4" fill="#121212"></circle>
+</svg>
+<div class="proto-stats">
+<div><b>194</b><span>buildings</span></div>
+<div><b>17.4 ha</b><span>area</span></div>
+<div><b>40%</b><span>of the area</span></div>
+</div>
+<p class="proto-sub">Page 1 of 2</p>
+</article>
+</div>
+<div data-output-panel="dashboard" hidden>
+<div class="proto-stats">
+<div><b>194</b><span>buildings</span></div>
+<div><b>17.4</b><span>ha</span></div>
+<div><b>86/100</b><span>confidence</span></div>
+</div>
+<svg viewBox="0 0 320 160" role="img" aria-label="Sample bars. High 80, Medium 70, Low 44.">
+<rect x="40" y="36" width="48" height="80" rx="4" fill="#1b659d"></rect>
+<rect x="136" y="46" width="48" height="70" rx="4" fill="#1b659d"></rect>
+<rect x="232" y="72" width="48" height="44" rx="4" fill="#1b659d"></rect>
+<text x="64" y="140" text-anchor="middle" font-size="12" fill="#5c5c5c" font-family="Figtree, Arial, sans-serif">High</text>
+<text x="160" y="140" text-anchor="middle" font-size="12" fill="#5c5c5c" font-family="Figtree, Arial, sans-serif">Medium</text>
+<text x="256" y="140" text-anchor="middle" font-size="12" fill="#5c5c5c" font-family="Figtree, Arial, sans-serif">Low</text>
+</svg>
+</div>
+<div data-output-panel="webgis" hidden>
+<svg class="proto-webgis" viewBox="0 0 320 240" role="img" aria-label="Sample WebGIS map of the flood zone and buildings.">
+<rect width="320" height="240" fill="#f4f4f4"></rect>
+<path d="M20 190 L70 150 L120 160 L180 110 L250 130 L280 180 L230 210 L90 214 Z" fill="#1b659d" fill-opacity=".35" stroke="#1b659d" stroke-width="2"></path>
+<circle cx="100" cy="176" r="5" fill="#121212"></circle>
+<circle cx="148" cy="158" r="5" fill="#121212"></circle>
+<circle cx="196" cy="142" r="5" fill="#121212"></circle>
+<circle cx="230" cy="168" r="5" fill="#121212"></circle>
+</svg>
+<p class="proto-legend"><i class="proto-swatch proto-swatch-flood"></i>Flood zone <i class="proto-swatch proto-swatch-bldg"></i>Buildings</p>
+</div>
+<div data-output-panel="answer" hidden>
+<p class="proto-big">194</p>
+<p class="proto-line">Find 194 buildings inside the sample flood zone.</p>
+<svg class="proto-answer-map" viewBox="0 0 320 120" role="img" aria-label="Sample map beside the answer.">
+<rect width="320" height="120" fill="#f4f4f4"></rect>
+<path d="M30 96 L80 70 L140 78 L200 52 L250 70 L230 104 L90 108 Z" fill="#1b659d" fill-opacity=".35" stroke="#1b659d" stroke-width="2"></path>
+<circle cx="120" cy="86" r="4" fill="#121212"></circle>
+<circle cx="168" cy="74" r="4" fill="#121212"></circle>
+<circle cx="206" cy="68" r="4" fill="#121212"></circle>
+</svg>
 </div>
 </div>
 <div data-screen-panel="share" hidden>
@@ -203,11 +258,23 @@
 <div data-screen-panel="projects" hidden>
 <p class="proto-h">Projects</p>
 <p class="proto-sub">Every chat with its layers and outputs.</p>
-<ul class="proto-list">
-<li>Flood exposure, south shore · PDF · 2 h ago</li>
-<li>Best cafe spots · WebGIS · yesterday</li>
-<li>15 min reach from depots · Dashboard · weekly</li>
-<li>Supplier plots vs forest loss · PDF · weekly</li>
+<ul class="proto-projects">
+<li class="proto-proj">
+<svg class="proto-thumb" viewBox="0 0 64 48" aria-hidden="true"><rect x="14" y="4" width="36" height="40" rx="2" fill="#ffffff" stroke="#1b659d"></rect><path d="M20 16h24M20 24h18M20 32h14" stroke="#121212" stroke-width="1.5"></path></svg>
+<div><b>Flood exposure, south shore</b><span>PDF · 2 h ago</span></div>
+</li>
+<li class="proto-proj">
+<svg class="proto-thumb" viewBox="0 0 64 48" aria-hidden="true"><rect width="64" height="48" rx="4" fill="#f4f4f4"></rect><path d="M8 36 L18 24 L30 28 L44 16 L56 24 L52 38 Z" fill="#1b659d" fill-opacity=".35" stroke="#1b659d"></path><circle cx="28" cy="30" r="2" fill="#121212"></circle></svg>
+<div><b>Best cafe spots</b><span>WebGIS · yesterday</span></div>
+</li>
+<li class="proto-proj">
+<svg class="proto-thumb" viewBox="0 0 64 48" aria-hidden="true"><rect x="8" y="18" width="10" height="22" rx="2" fill="#1b659d"></rect><rect x="27" y="12" width="10" height="28" rx="2" fill="#1b659d"></rect><rect x="46" y="24" width="10" height="16" rx="2" fill="#1b659d"></rect></svg>
+<div><b>15 min reach from depots</b><span>Dashboard · weekly</span></div>
+</li>
+<li class="proto-proj">
+<svg class="proto-thumb" viewBox="0 0 64 48" aria-hidden="true"><rect x="14" y="4" width="36" height="40" rx="2" fill="#ffffff" stroke="#1b659d"></rect><path d="M20 16h24M20 24h18M20 32h14" stroke="#121212" stroke-width="1.5"></path></svg>
+<div><b>Supplier plots vs forest loss</b><span>PDF · weekly</span></div>
+</li>
 </ul>
 </div>
 <div data-screen-panel="automations" hidden>
