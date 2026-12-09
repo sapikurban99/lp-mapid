@@ -10,8 +10,9 @@
 <button type="button" class="pg-product" data-product="mcp" aria-selected="false">MCP</button>
 </div>
 
-<div class="proto" data-product-panel="console">
-<div class="proto-top"><b>MAPID MCP <em>Console</em></b><span>console.mapid.io</span><span class="proto-sample">Sample data</span><span class="proto-credits">37,520 credits</span></div>
+<div data-product-panel="console">
+<div class="proto" data-chrome="console">
+<div class="proto-top"><b>MAPID MCP <em>Console</em></b><span>console.mapid.io</span><span>retail-expansion</span><span class="proto-sample">Sample data</span><span class="proto-credits">37,520 credits</span><button type="button" class="proto-go" data-open-agent>Open Agent</button></div>
 <div class="proto-body">
 <nav class="proto-side" aria-label="Console screens">
 <button type="button" data-screen="overview" aria-selected="true">Overview</button>
@@ -19,6 +20,11 @@
 <button type="button" data-screen="usage" aria-selected="false">Usage and logs</button>
 <button type="button" data-screen="billing" aria-selected="false">Billing</button>
 <button type="button" data-screen="docs" aria-selected="false">Docs and playground</button>
+<p class="proto-group">MCP Server</p>
+<button type="button" data-screen="sources" aria-selected="false">Data sources</button>
+<button type="button" data-screen="tools" aria-selected="false">Tools</button>
+<button type="button" data-screen="jobs" aria-selected="false">Jobs</button>
+<button type="button" data-screen="connect" aria-selected="false">Connect a client</button>
 </nav>
 <div class="proto-main">
 <div data-screen-panel="overview">
@@ -111,6 +117,369 @@
   "confidence": 91,
   "note": "Sample data. This is not a live analysis."
 }</pre>
+</div>
+<div data-screen-panel="sources" hidden>
+<p class="proto-h">Data sources</p>
+<p class="proto-sub">Sample data. Nothing on this page is sent to a server.</p>
+<div class="proto-chips" role="group" aria-label="Source types">
+<button type="button" data-source="upload" aria-pressed="false">Upload file</button>
+<button type="button" data-source="postgis" aria-pressed="true">PostgreSQL / PostGIS</button>
+<button type="button" data-source="bucket" aria-pressed="false">S3 or GCS bucket</button>
+<button type="button" data-source="sheets" aria-pressed="false">Google Sheets</button>
+<button type="button" data-source="rest" aria-pressed="false">REST API</button>
+<button type="button" data-source="live" aria-pressed="false">Live feed</button>
+<button type="button" data-source="open" aria-pressed="false">Open data</button>
+</div>
+<div class="proto-work">
+<div>
+<table class="proto-table">
+<thead><tr><th>Source</th><th>Type</th><th>Layers</th><th>Updated</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><button type="button" class="proto-text" data-open-panel="postgis">stores_prod</button></td><td>PostGIS</td><td>4 layer</td><td>5 min ago</td><td>Healthy</td></tr>
+<tr><td>customers.csv</td><td>Upload</td><td>1 layer</td><td>2 Dec</td><td>Checked, 3 fixes</td></tr>
+<tr><td>cctv_feed</td><td>Live feed (MQTT)</td><td>10 layer</td><td>Live</td><td>Healthy</td></tr>
+<tr><td>OpenStreetMap</td><td>Open data</td><td>6 layer</td><td>Weekly</td><td>On</td></tr>
+<tr><td>WorldPop 100 m</td><td>Open data</td><td>1 layer</td><td>Yearly</td><td>On</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="proto-drawer" data-panel="postgis">
+<p class="proto-h2">PostgreSQL / PostGIS</p>
+<label class="proto-field">Host<input type="text" autocomplete="off"></label>
+<label class="proto-field">Port<input type="text" autocomplete="off"></label>
+<label class="proto-field">Database<input type="text" autocomplete="off"></label>
+<label class="proto-field">User (read-only)<input type="text" autocomplete="off"></label>
+<label class="proto-field">Password<input type="password" autocomplete="new-password" value=""></label>
+<label class="proto-field">Table<select><option>stores_prod</option></select></label>
+<label class="proto-field">Sync<select><option>Query live</option></select></label>
+<div class="proto-rowbtns">
+<button type="button" class="proto-go">Test connection</button>
+<button type="button" class="proto-go">Save</button>
+</div>
+<p class="proto-note">Sample data. Nothing was sent to a server.</p>
+</aside>
+</div>
+</div>
+<div data-screen-panel="tools" hidden>
+<p class="proto-h">Tools</p>
+<div class="proto-chips" role="group" aria-label="Tool groups">
+<button type="button" data-tool-filter="all" aria-pressed="true">All 28</button>
+<button type="button" data-tool-filter="connect" aria-pressed="false">Connect 2</button>
+<button type="button" data-tool-filter="analyze" aria-pressed="false">Analyze 21</button>
+<button type="button" data-tool-filter="check" aria-pressed="false">Check 2</button>
+<button type="button" data-tool-filter="build" aria-pressed="false">Build 3</button>
+</div>
+<div class="proto-work">
+<div>
+<table class="proto-table">
+<thead><tr><th>Tool</th><th>Credits</th><th>Status</th></tr></thead>
+<tbody>
+<tr data-tool-group="connect"><td>connect_source</td><td>1</td><td>Live</td></tr>
+<tr data-tool-group="analyze"><td><button type="button" class="proto-text" data-open-panel="schema">service_area_check</button></td><td>4</td><td>Live</td></tr>
+<tr data-tool-group="analyze"><td>site_scout</td><td>12</td><td>Beta</td></tr>
+<tr data-tool-group="analyze"><td>hazard_exposure</td><td>8</td><td>Live</td></tr>
+<tr data-tool-group="analyze"><td>territory_builder</td><td>10</td><td>Planned</td></tr>
+<tr data-tool-group="check"><td>validate_data</td><td>0.3</td><td>Live</td></tr>
+<tr data-tool-group="build"><td>make_webgis</td><td>3</td><td>Live</td></tr>
+<tr data-tool-group="build"><td>make_report</td><td>6</td><td>Beta</td></tr>
+</tbody>
+</table>
+</div>
+<aside class="proto-drawer" data-panel="schema" hidden>
+<p class="proto-h2">service_area_check</p>
+<p class="proto-sub">Input: origin, minutes, mode, count.</p>
+<p class="proto-sub">Output: GeoJSON, stats, confidence.</p>
+<p class="proto-sub">Allowed for keys: prod-backend, cursor-dev, claude-team.</p>
+<div class="proto-rowbtns">
+<button type="button" data-screen="docs">Try in playground</button>
+<button type="button" data-screen="docs">Docs</button>
+</div>
+</aside>
+</div>
+</div>
+<div data-screen-panel="jobs" hidden>
+<p class="proto-h">Jobs</p>
+<div class="proto-work">
+<div>
+<button type="button" class="proto-ask" data-open-panel="trace"><span>job_7f3a · service_area_check · prod-backend · 10:42 · 8 Dec</span></button>
+</div>
+<aside class="proto-drawer" data-panel="trace" hidden>
+<p class="proto-h2">job_7f3a</p>
+<p class="proto-status">Done with 2 data fixes</p>
+<p class="proto-sub">Credits 4, shown before the run. Duration 1.8 s, p95 3.1 s. Confidence 91/100 High.</p>
+<ul class="proto-steps">
+<li><i>1</i><span>request 0 ms</span></li>
+<li><i>2</i><span>validate_data 120 ms, 0.3 cr</span></li>
+<li><i>3</i><span>read_open_data 340 ms</span></li>
+<li><i>4</i><span>isochrone 900 ms, 3 cr</span></li>
+<li><i>5</i><span>spatial join 220 ms, 0.7 cr</span></li>
+<li><i>6</i><span>confidence_score 40 ms</span></li>
+</ul>
+<div class="proto-ph" role="img" aria-label="Map preview"></div>
+<p class="proto-note">Source: OSM (ODbL).</p>
+<div class="proto-rowbtns">
+<button type="button" class="proto-go">Re-run</button>
+<button type="button" data-reveal="jobcode">Copy as code</button>
+<button type="button">GeoJSON</button>
+<button type="button">Stats JSON</button>
+<button type="button">Open as WebGIS</button>
+</div>
+<pre class="proto-pre" data-panel="jobcode" hidden>{
+  "job": "job_7f3a",
+  "tool": "service_area_check",
+  "key": "prod-backend",
+  "credits": 4,
+  "confidence": 91
+}</pre>
+</aside>
+</div>
+</div>
+<div data-screen-panel="connect" hidden>
+<p class="proto-h">Connect a client</p>
+<div class="proto-chips" role="group" aria-label="Clients">
+<button type="button" data-client="claude" aria-pressed="true">Claude</button>
+<button type="button" data-client="chatgpt" aria-pressed="false">ChatGPT</button>
+<button type="button" data-client="cursor" aria-pressed="false">Cursor</button>
+<button type="button" data-client="vscode" aria-pressed="false">VS Code</button>
+<button type="button" data-client="rest" aria-pressed="false">REST API</button>
+</div>
+<div data-client-panel="claude">
+<ol class="proto-list">
+<li>Copy the server address.</li>
+<li>Sign in with MAPID, or API key claude-team.</li>
+<li>Paste it in Claude.</li>
+<li>Check the connection. Waiting for the first call.</li>
+</ol>
+<div class="proto-ph" role="img" aria-label="Claude dialog"></div>
+</div>
+<div data-client-panel="chatgpt" hidden>
+<ol class="proto-list">
+<li>Copy the server address.</li>
+<li>Sign in with MAPID, or an API key.</li>
+<li>Paste it in ChatGPT.</li>
+<li>Check the connection. Waiting for the first call.</li>
+</ol>
+</div>
+<div data-client-panel="cursor" hidden>
+<ol class="proto-list">
+<li>Copy the server address.</li>
+<li>Sign in with MAPID, or API key cursor-dev.</li>
+<li>Paste it in Cursor.</li>
+<li>Check the connection. Waiting for the first call.</li>
+</ol>
+<pre class="proto-pre">{
+  "mcpServers": {
+    "mapid": {
+      "url": "[MCP server URL]",
+      "headers": { "Authorization": "Bearer …" }
+    }
+  }
+}</pre>
+</div>
+<div data-client-panel="vscode" hidden>
+<ol class="proto-list">
+<li>Copy the server address.</li>
+<li>Sign in with MAPID, or an API key.</li>
+<li>Paste it in VS Code.</li>
+<li>Check the connection. Waiting for the first call.</li>
+</ol>
+</div>
+<div data-client-panel="rest" hidden>
+<pre class="proto-pre">curl "[MCP server URL]/tools/service_area_check" \
+  -H "Authorization: Bearer …" \
+  -H "Content-Type: application/json" \
+  -d '{"origin":[106.8272,-6.1754],"minutes":15,"mode":"drive"}'</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="proto" data-chrome="agent" hidden>
+<div class="proto-top"><b>MAPID MCP <em>Agent</em></b><span>app.mapid.io</span><span>Avi</span><span class="proto-sample">Sample data</span><span class="proto-credits">37,520 credits</span><button type="button" class="proto-text" data-open-billing>Usage and billing</button></div>
+<div class="proto-body">
+<nav class="proto-side" aria-label="Agent screens">
+<button type="button" data-screen="home" aria-selected="true">Home</button>
+<button type="button" data-screen="workspace" aria-selected="false">Flood exposure, south shore</button>
+<button type="button" data-screen="projects" aria-selected="false">Projects</button>
+<button type="button" data-screen="automations" aria-selected="false">Automations</button>
+<button type="button" data-open-billing>Usage and billing</button>
+</nav>
+<div class="proto-main">
+<div data-screen-panel="home">
+<p class="proto-h">What do you want to know about a place?</p>
+<div class="proto-rowbtns">
+<button type="button">Attach data</button>
+<button type="button" data-open-screen="sources">Use a source</button>
+</div>
+<div class="proto-chips" role="group" aria-label="Output">
+<button type="button" aria-pressed="true">Auto</button>
+<button type="button" aria-pressed="false">WebGIS</button>
+<button type="button" aria-pressed="false">Answer</button>
+<button type="button" aria-pressed="false">PDF</button>
+<button type="button" aria-pressed="false">Dashboard</button>
+</div>
+<div class="proto-cards">
+<article class="proto-pcard"><div class="proto-ph proto-ph-sm" role="img" aria-label="Site scout thumbnail"></div><b>Site scout</b></article>
+<article class="proto-pcard"><div class="proto-ph proto-ph-sm" role="img" aria-label="Flood exposure thumbnail"></div><b>Flood exposure</b></article>
+<article class="proto-pcard"><div class="proto-ph proto-ph-sm" role="img" aria-label="Service area thumbnail"></div><b>Service area</b></article>
+<article class="proto-pcard"><div class="proto-ph proto-ph-sm" role="img" aria-label="Territory builder thumbnail"></div><b>Territory builder</b></article>
+</div>
+<p class="proto-h2">Recent projects</p>
+<ul class="proto-projects">
+<li class="proto-proj"><button type="button" data-screen="workspace"><b>Flood exposure, south shore</b><span>PDF, 2 h ago</span></button></li>
+<li class="proto-proj"><b>Best cafe spots</b><span>WebGIS, yesterday</span></li>
+<li class="proto-proj"><b>15 min reach from depots</b><span>Dashboard, 3 days ago</span></li>
+</ul>
+</div>
+<div data-screen-panel="workspace" hidden>
+<p class="proto-h">Flood exposure, south shore</p>
+<p class="proto-sub">Which buildings are at risk of flooding? Make it a PDF report for the board.</p>
+<p class="proto-h2">Plan · 15 credits, before the run</p>
+<ul class="proto-steps">
+<li><i>1</i><span>validate_data</span></li>
+<li><i>2</i><span>hazard_exposure</span></li>
+<li><i>3</i><span>confidence_score</span></li>
+<li><i>4</i><span>make_report</span></li>
+</ul>
+<p class="proto-h2">Accuracy check</p>
+<ul class="proto-list">
+<li>Fixed 2 swapped coordinates.</li>
+<li>OK, CRS matches.</li>
+<li>Confidence High, 86/100.</li>
+</ul>
+<p class="proto-line">194 buildings (40%) touch the flood zone, 17.4 ha of footprint.</p>
+<div class="proto-chips">
+<button type="button" data-output="dashboard">Make it a dashboard</button>
+<button type="button" data-open-panel="share">Share with my team</button>
+<button type="button" data-screen="automations">Run this every Monday</button>
+</div>
+<div class="proto-out" role="tablist" aria-label="Output">
+<button type="button" role="tab" data-output="webgis" aria-selected="false">WebGIS</button>
+<button type="button" role="tab" data-output="dashboard" aria-selected="false">Dashboard</button>
+<button type="button" role="tab" data-output="pdf" aria-selected="true">PDF</button>
+<button type="button" role="tab" data-output="answer" aria-selected="false">Answer only</button>
+</div>
+<div data-output-panel="webgis" hidden>
+<div class="proto-ph" role="img" aria-label="Map canvas"></div>
+<ul class="proto-list">
+<li>Flood zone</li>
+<li>Buildings at risk</li>
+<li>All buildings</li>
+<li>Customers</li>
+<li>Add layer</li>
+</ul>
+<p class="proto-note">OSM (ODbL), flood zone v2.</p>
+</div>
+<div data-output-panel="dashboard" hidden>
+<div class="proto-stats">
+<div><b>194</b><span>buildings</span></div>
+<div><b>40%</b><span>of area</span></div>
+<div><b>17.4 ha</b><span>footprint</span></div>
+</div>
+</div>
+<div data-output-panel="pdf">
+<p class="proto-sub">Version 2</p>
+<article class="proto-paper">
+<p class="proto-kicker">MAPID MCP · Analysis report · 8 Dec 2026</p>
+<h3 class="proto-h">Flood exposure, south shore</h3>
+<div class="proto-stats">
+<div><b>194</b><span>buildings</span></div>
+<div><b>40%</b><span>of area</span></div>
+<div><b>17.4 ha</b><span>footprint</span></div>
+</div>
+<p class="proto-h2">Findings</p>
+<p>194 buildings (40%) touch the flood zone, 17.4 ha of footprint.</p>
+<p class="proto-note">Page 1</p>
+</article>
+<article class="proto-paper">
+<p class="proto-h2">Method</p>
+<p>hazard_exposure</p>
+<p class="proto-h2">Confidence and limits</p>
+<p>Confidence High, 86/100.</p>
+<label class="proto-field">Edit with chat<input type="text" autocomplete="off"></label>
+<button type="button" class="proto-go">Apply</button>
+<p class="proto-sub">Brand: Company default</p>
+<div class="proto-chips" aria-label="Export">
+<button type="button">PDF</button>
+<button type="button">PNG</button>
+<button type="button">GeoJSON</button>
+<button type="button">Shapefile</button>
+<button type="button">Excel</button>
+</div>
+<p class="proto-note">Page 2</p>
+</article>
+</div>
+<div data-output-panel="answer" hidden>
+<p class="proto-line">194 buildings (40%) touch the flood zone, 17.4 ha of footprint.</p>
+</div>
+<aside class="proto-drawer" data-panel="share" hidden>
+<p class="proto-h2">Share</p>
+<label class="proto-field">Invite people<input type="text" autocomplete="off"></label>
+<p class="proto-sub">Can view</p>
+<p class="proto-sub">General access, Only people invited.</p>
+<div class="proto-rowbtns">
+<button type="button">Publish WebGIS</button>
+<button type="button">Copy link</button>
+<button type="button">Embed</button>
+</div>
+<label class="proto-field"><span>Show method, sources and confidence to viewers</span><input type="checkbox"></label>
+<label class="proto-field"><span>Viewers can download data</span><input type="checkbox"></label>
+</aside>
+</div>
+<div data-screen-panel="projects" hidden>
+<p class="proto-h">Projects</p>
+<div class="proto-chips" role="group" aria-label="Project filters">
+<button type="button" data-project-filter="all" aria-pressed="true">All</button>
+<button type="button" data-project-filter="mine" aria-pressed="false">Mine</button>
+<button type="button" data-project-filter="shared" aria-pressed="false">Shared with me</button>
+<button type="button" data-project-filter="auto" aria-pressed="false">Has automation</button>
+</div>
+<p class="proto-sub">Sort: Last edited</p>
+<div class="proto-cards">
+<article class="proto-pcard" data-project data-owner="avi" data-auto="true">
+<div class="proto-ph proto-ph-sm" role="img" aria-label="Flood exposure thumbnail"></div>
+<b>Flood exposure</b><span>PDF, Avi</span>
+<button type="button" data-open-panel="cardmenu">Menu</button>
+<div data-panel="cardmenu" hidden>
+<button type="button">Rename</button>
+<button type="button">Duplicate</button>
+<button type="button">Move to folder</button>
+<button type="button">Delete</button>
+</div>
+</article>
+<article class="proto-pcard" data-project data-owner="avi"><div class="proto-ph proto-ph-sm" role="img" aria-label="Best cafe spots thumbnail"></div><b>Best cafe spots</b><span>WebGIS, Avi</span></article>
+<article class="proto-pcard" data-project data-owner="rina"><div class="proto-ph proto-ph-sm" role="img" aria-label="15 min reach thumbnail"></div><b>15 min reach</b><span>Dashboard, Rina</span></article>
+<article class="proto-pcard" data-project data-owner="avi"><div class="proto-ph proto-ph-sm" role="img" aria-label="West vs east thumbnail"></div><b>West vs east comparison</b><span>Answer, Avi</span></article>
+<article class="proto-pcard" data-project data-owner="dimas"><div class="proto-ph proto-ph-sm" role="img" aria-label="Store cannibalization thumbnail"></div><b>Store cannibalization</b><span>PDF, Dimas</span></article>
+<article class="proto-pcard" data-project data-owner="ops"><div class="proto-ph proto-ph-sm" role="img" aria-label="CCTV traffic thumbnail"></div><b>CCTV traffic</b><span>Command center, Ops team</span></article>
+<article class="proto-pcard" data-project data-owner="sales"><div class="proto-ph proto-ph-sm" role="img" aria-label="Territory plan thumbnail"></div><b>Territory plan Q1</b><span>WebGIS, Sales</span></article>
+<article class="proto-pcard" data-project data-owner="avi"><div class="proto-ph proto-ph-sm" role="img" aria-label="Supplier plots thumbnail"></div><b>Supplier plots vs forest loss</b><span>PDF, Avi</span></article>
+</div>
+</div>
+<div data-screen-panel="automations" hidden>
+<p class="proto-h">Automations</p>
+<article class="proto-card">
+<p class="proto-h2">Weekly flood check</p>
+<p class="proto-sub">Mon 07:00 · hazard_exposure · Email · OK</p>
+<ul class="proto-steps">
+<li><i>1</i><span>Trigger Monday 07:00</span></li>
+<li><i>2</i><span>Input buildings layer and flood zone v2</span></li>
+<li><i>3</i><span>Skill hazard_exposure</span></li>
+<li><i>4</i><span>Check Accuracy guard</span></li>
+<li><i>5</i><span>Condition if buildings at risk changed</span></li>
+<li><i>6</i><span>Output email PDF to ops@</span></li>
+</ul>
+<div class="proto-rowbtns">
+<button type="button">Change by chat</button>
+<button type="button">Run history</button>
+<button type="button">Run now</button>
+<button type="button">Pause</button>
+</div>
+</article>
+<article class="proto-card"><p class="proto-h2">Delivery area SLA</p><p class="proto-sub">Mon 07:00 · service_area_check · Email + dashboard · OK</p></article>
+<article class="proto-card"><p class="proto-h2">CCTV alert</p><p class="proto-sub">Every 5 min · live_ops_monitor · WhatsApp · Alert sent</p></article>
+<article class="proto-card"><p class="proto-h2">Competitor watch</p><p class="proto-sub">Weekly · competitor_watch · Slack · Failed: source down</p></article>
+</div>
 </div>
 </div>
 </div>

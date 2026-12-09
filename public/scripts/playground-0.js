@@ -62,20 +62,123 @@
     });
   }
 
+  function showChrome(name) {
+    root.querySelectorAll('[data-chrome]').forEach(function (frame) {
+      frame.hidden = frame.getAttribute('data-chrome') !== name;
+    });
+  }
+
   root.querySelectorAll('[data-go]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var panel = btn.closest('[data-product-panel]');
+      var panel = btn.closest('.proto');
       if (panel) showScreen(panel, btn.getAttribute('data-go'));
     });
   });
 
   root.querySelectorAll('[data-output]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var panel = btn.closest('[data-product-panel]');
+      var panel = btn.closest('.proto');
       if (!panel) return;
       var go = btn.getAttribute('data-go');
       if (go) showScreen(panel, go);
       showOutput(panel, btn.getAttribute('data-output'));
+    });
+  });
+
+  root.querySelectorAll('[data-open-agent]').forEach(function (btn) {
+    btn.addEventListener('click', function () { showChrome('agent'); });
+  });
+
+  root.querySelectorAll('[data-open-billing]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showChrome('console');
+      var frame = root.querySelector('[data-chrome="console"]');
+      if (frame) showScreen(frame, 'billing');
+    });
+  });
+
+  root.querySelectorAll('[data-open-screen]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      showChrome('console');
+      var frame = root.querySelector('[data-chrome="console"]');
+      if (frame) showScreen(frame, btn.getAttribute('data-open-screen'));
+    });
+  });
+
+  root.querySelectorAll('[data-open-panel]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]') || btn.closest('.proto');
+      if (!screen) return;
+      var name = btn.getAttribute('data-open-panel');
+      screen.querySelectorAll('[data-panel]').forEach(function (el) {
+        el.hidden = el.getAttribute('data-panel') !== name;
+      });
+    });
+  });
+
+  root.querySelectorAll('[data-reveal]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]');
+      if (!screen) return;
+      var el = screen.querySelector('[data-panel="' + btn.getAttribute('data-reveal') + '"]');
+      if (el) el.hidden = false;
+    });
+  });
+
+  root.querySelectorAll('[data-source]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]');
+      if (!screen) return;
+      screen.querySelectorAll('[data-source]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      var form = screen.querySelector('[data-panel="postgis"]');
+      if (form) form.hidden = btn.getAttribute('data-source') !== 'postgis';
+    });
+  });
+
+  root.querySelectorAll('[data-tool-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]');
+      if (!screen) return;
+      screen.querySelectorAll('[data-tool-filter]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      var group = btn.getAttribute('data-tool-filter');
+      screen.querySelectorAll('[data-tool-group]').forEach(function (row) {
+        row.hidden = group !== 'all' && row.getAttribute('data-tool-group') !== group;
+      });
+    });
+  });
+
+  root.querySelectorAll('[data-client]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]');
+      if (!screen) return;
+      var name = btn.getAttribute('data-client');
+      screen.querySelectorAll('[data-client]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      screen.querySelectorAll('[data-client-panel]').forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-client-panel') !== name;
+      });
+    });
+  });
+
+  root.querySelectorAll('[data-project-filter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var screen = btn.closest('[data-screen-panel]');
+      if (!screen) return;
+      var mode = btn.getAttribute('data-project-filter');
+      screen.querySelectorAll('[data-project-filter]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      screen.querySelectorAll('[data-project]').forEach(function (card) {
+        var owner = card.getAttribute('data-owner');
+        var auto = card.getAttribute('data-auto') === 'true';
+        var show = mode === 'all' || (mode === 'mine' && owner === 'avi') || (mode === 'shared' && owner !== 'avi') || (mode === 'auto' && auto);
+        card.hidden = !show;
+      });
     });
   });
 
