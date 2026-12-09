@@ -14,6 +14,7 @@ const SUBNAV = [
   ['#skills', 'Skills'],
   ['#hubungkan', 'Connect'],
   ['#console', 'Console'],
+  ['/playground', 'Playground'],
 ];
 
 export default function McpPage() {

@@ -1,0 +1,101 @@
+<section id="playground" class="sec" aria-labelledby="pg-title">
+<div class="wrap">
+<p class="label" style="color:#5c5c5c">Playground</p>
+<h1 id="pg-title" class="h-sec">Run a spatial tool on sample data.</h1>
+<p class="lead">See the credit cost before you run. The result is sample data, shown as a map, JSON, or code. The test key is cursor-dev (test). Nothing on this page is sent to a server.</p>
+
+<div class="pg" id="pg">
+<div class="pg-tools" role="tablist" aria-label="Tools">
+<button type="button" class="pg-tool" data-tool="service_area_check" aria-selected="true">service_area_check</button>
+<button type="button" class="pg-tool" data-tool="hazard_exposure" aria-selected="false">hazard_exposure</button>
+<button type="button" class="pg-tool" data-tool="site_scout" aria-selected="false">site_scout</button>
+</div>
+
+<div class="pg-grid">
+<form class="pg-form" id="pg-form">
+<p class="pg-kicker" id="pg-purpose">Who and what you reach from a point in N minutes, on the sample road network.</p>
+<div data-fields="service_area_check">
+<label for="pg-origin">Origin</label>
+<input id="pg-origin" class="pg-field" name="origin" value="106.8272, -6.1754" autocomplete="off">
+<label for="pg-minutes">Minutes</label>
+<input id="pg-minutes" class="pg-field" name="minutes" value="15" inputmode="numeric" autocomplete="off">
+<label for="pg-mode">Mode</label>
+<select id="pg-mode" class="pg-field" name="mode">
+<option value="drive" selected>drive</option>
+<option value="walk">walk</option>
+<option value="bike">bike</option>
+</select>
+</div>
+<div data-fields="hazard_exposure" hidden>
+<label for="pg-assets">Assets</label>
+<input id="pg-assets" class="pg-field" name="assets" value="buildings layer" autocomplete="off">
+<label for="pg-hazard">Hazard zone</label>
+<input id="pg-hazard" class="pg-field" name="hazard" value="flood zone v2" autocomplete="off">
+</div>
+<div data-fields="site_scout" hidden>
+<label for="pg-branches">Branches</label>
+<input id="pg-branches" class="pg-field" name="branches" value="sample branches" autocomplete="off">
+<label for="pg-area">Area</label>
+<input id="pg-area" class="pg-field" name="area" value="sample city" autocomplete="off">
+</div>
+<p class="pg-sample" id="pg-sample">Sample data</p>
+<p class="pg-cost" id="pg-cost">4 credits</p>
+<p class="pg-key">Key: cursor-dev (test)</p>
+<button type="button" class="pill pill-dark pg-run" id="pg-run">Run · 4 credits</button>
+</form>
+
+<div class="pg-views">
+<input type="radio" name="pg-tab" id="pg-tab-map">
+<input type="radio" name="pg-tab" id="pg-tab-json" checked>
+<input type="radio" name="pg-tab" id="pg-tab-code">
+<div class="pg-tabbar" role="tablist" aria-label="Result">
+<label for="pg-tab-map" id="pg-label-map">Map</label>
+<label for="pg-tab-json" id="pg-label-json">JSON</label>
+<label for="pg-tab-code" id="pg-label-code">Code</label>
+</div>
+<p class="pg-status" id="pg-status">Done</p>
+<div class="pg-panel pg-map" role="tabpanel" aria-labelledby="pg-label-map">
+<svg viewBox="0 0 320 180" role="img" aria-label="Sample map. Not a live analysis.">
+<rect width="320" height="180" fill="#f4f4f4"></rect>
+<path d="M40 140 L70 90 L120 70 L180 55 L230 80 L260 120 L200 150 L110 155 Z" fill="#1b659d" fill-opacity="0.35" stroke="#1b659d" stroke-width="2"></path>
+<circle cx="150" cy="110" r="5" fill="#121212"></circle>
+</svg>
+<p class="pg-note" id="pg-map-note">Sample data. A 15 minute drive polygon around the sample origin. This is not a live analysis.</p>
+</div>
+<div class="pg-panel pg-json" role="tabpanel" aria-labelledby="pg-label-json">
+<pre class="pg-pre" id="pg-json">{
+  "sample": true,
+  "tool": "service_area_check",
+  "status": "Done",
+  "credits": 4,
+  "confidence": 91,
+  "method": "Road network isochrone, 15 minutes",
+  "note": "Sample data. This is not a live analysis.",
+  "counts": { "customersInside": 1204 }
+}</pre>
+</div>
+<div class="pg-panel pg-code" role="tabpanel" aria-labelledby="pg-label-code">
+<p class="pg-note" id="pg-code-note">Sample data. The server URL is a placeholder, and the bearer value is not a real key.</p>
+<p class="pg-code-h">curl</p>
+<pre class="pg-pre" id="pg-curl">curl -X POST "[MCP server URL]/tools/service_area_check" \
+  -H "Authorization: Bearer …" \
+  -H "Content-Type: application/json" \
+  -d '{"origin":[106.8272,-6.1754],"minutes":15,"mode":"drive"}'</pre>
+<p class="pg-code-h">Python</p>
+<pre class="pg-pre" id="pg-py">import requests
+requests.post(
+  "[MCP server URL]/tools/service_area_check",
+  headers={"Authorization": "Bearer …"},
+  json={"origin": [106.8272, -6.1754], "minutes": 15, "mode": "drive"},
+)</pre>
+<p class="pg-code-h">JS</p>
+<pre class="pg-pre" id="pg-js">await request.post("[MCP server URL]/tools/service_area_check", {
+  headers: { Authorization: "Bearer …" },
+  body: JSON.stringify({ origin: [106.8272, -6.1754], minutes: 15, mode: "drive" }),
+})</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
