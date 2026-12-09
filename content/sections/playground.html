@@ -1,98 +1,306 @@
 <section id="playground" class="sec" aria-labelledby="pg-title">
 <div class="wrap">
 <p class="label" style="color:#5c5c5c">Playground</p>
-<h1 id="pg-title" class="h-sec">Run a spatial tool on sample data.</h1>
-<p class="lead">See the credit cost before you run. The result is sample data, shown as a map, JSON, or code. The test key is cursor-dev (test). Nothing on this page is sent to a server.</p>
+<h1 id="pg-title" class="h-sec">Open the Console, the Agent, and the MCP Server.</h1>
+<p class="lead">Click through the three product prototypes. Numbers, maps, and jobs are sample data. Nothing on this page is sent to a server. The real Console and MCP Server come first. The Agent follows.</p>
 
-<div class="pg" id="pg">
-<div class="pg-tools" role="tablist" aria-label="Tools">
-<button type="button" class="pg-tool" data-tool="service_area_check" aria-selected="true">service_area_check</button>
-<button type="button" class="pg-tool" data-tool="hazard_exposure" aria-selected="false">hazard_exposure</button>
-<button type="button" class="pg-tool" data-tool="site_scout" aria-selected="false">site_scout</button>
+<div class="pg-products" role="tablist" aria-label="Products">
+<button type="button" class="pg-product" data-product="console" aria-selected="true">Console</button>
+<button type="button" class="pg-product" data-product="agent" aria-selected="false">Agent</button>
+<button type="button" class="pg-product" data-product="mcp" aria-selected="false">MCP</button>
 </div>
 
-<div class="pg-grid">
-<form class="pg-form" id="pg-form">
-<p class="pg-kicker" id="pg-purpose">Who and what you reach from a point in N minutes, on the sample road network.</p>
-<div data-fields="service_area_check">
-<label for="pg-origin">Origin</label>
-<input id="pg-origin" class="pg-field" name="origin" value="106.8272, -6.1754" autocomplete="off">
-<label for="pg-minutes">Minutes</label>
-<input id="pg-minutes" class="pg-field" name="minutes" value="15" inputmode="numeric" autocomplete="off">
-<label for="pg-mode">Mode</label>
-<select id="pg-mode" class="pg-field" name="mode">
-<option value="drive" selected>drive</option>
-<option value="walk">walk</option>
-<option value="bike">bike</option>
-</select>
+<div class="proto" data-product-panel="console">
+<div class="proto-top"><b>MAPID MCP <em>Console</em></b><span>console.mapid.io</span><span class="proto-sample">Sample data</span><span class="proto-credits">37,520 credits</span></div>
+<div class="proto-body">
+<nav class="proto-side" aria-label="Console screens">
+<button type="button" data-screen="overview" aria-selected="true">Overview</button>
+<button type="button" data-screen="keys" aria-selected="false">API keys</button>
+<button type="button" data-screen="usage" aria-selected="false">Usage and logs</button>
+<button type="button" data-screen="billing" aria-selected="false">Billing</button>
+<button type="button" data-screen="docs" aria-selected="false">Docs and playground</button>
+</nav>
+<div class="proto-main">
+<div data-screen-panel="overview">
+<p class="proto-h">Overview</p>
+<p class="proto-sub">December 2026, project retail-expansion. Last 14 days.</p>
+<div class="proto-kpis">
+<div><span>Credits used</span><b>12,480</b><em>of 50,000 this month</em></div>
+<div><span>Tool calls</span><b>3,912</b><em>MCP Server</em></div>
+<div><span>Agent sessions</span><b>214</b><em>Agent</em></div>
+<div><span>Average confidence</span><b>88/100</b><em>all jobs</em></div>
 </div>
-<div data-fields="hazard_exposure" hidden>
-<label for="pg-assets">Assets</label>
-<input id="pg-assets" class="pg-field" name="assets" value="buildings layer" autocomplete="off">
-<label for="pg-hazard">Hazard zone</label>
-<input id="pg-hazard" class="pg-field" name="hazard" value="flood zone v2" autocomplete="off">
+<div class="proto-split">
+<div class="proto-card">
+<p class="proto-h2">Getting started</p>
+<ul class="proto-list">
+<li>Create an API key</li>
+<li>Connect a client (Claude, Cursor)</li>
+<li>Make your first tool call</li>
+<li>Connect a data source</li>
+<li>Ask the Agent a question</li>
+</ul>
 </div>
-<div data-fields="site_scout" hidden>
-<label for="pg-branches">Branches</label>
-<input id="pg-branches" class="pg-field" name="branches" value="sample branches" autocomplete="off">
-<label for="pg-area">Area</label>
-<input id="pg-area" class="pg-field" name="area" value="sample city" autocomplete="off">
+<div class="proto-card">
+<p class="proto-h2">Recent jobs</p>
+<table class="proto-table">
+<thead><tr><th>Time</th><th>From</th><th>Tool</th><th>Credits</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>10:42</td><td>MCP</td><td>service_area_check</td><td>4</td><td>Done</td></tr>
+<tr><td>10:39</td><td>Agent</td><td>make_report</td><td>6</td><td>Done</td></tr>
+<tr><td>10:31</td><td>MCP</td><td>validate_data</td><td>1</td><td>Fixed 2 issues</td></tr>
+<tr><td>10:18</td><td>Agent</td><td>hazard_exposure</td><td>8</td><td>Done</td></tr>
+</tbody>
+</table>
 </div>
-<p class="pg-sample" id="pg-sample">Sample data</p>
-<p class="pg-cost" id="pg-cost">4 credits</p>
-<p class="pg-key">Key: cursor-dev (test)</p>
-<button type="button" class="pill pill-dark pg-run" id="pg-run">Run · 4 credits</button>
-</form>
-
-<div class="pg-views">
-<input type="radio" name="pg-tab" id="pg-tab-map">
-<input type="radio" name="pg-tab" id="pg-tab-json" checked>
-<input type="radio" name="pg-tab" id="pg-tab-code">
-<div class="pg-tabbar" role="tablist" aria-label="Result">
-<label for="pg-tab-map" id="pg-label-map">Map</label>
-<label for="pg-tab-json" id="pg-label-json">JSON</label>
-<label for="pg-tab-code" id="pg-label-code">Code</label>
 </div>
-<p class="pg-status" id="pg-status">Done</p>
-<div class="pg-panel pg-map" role="tabpanel" aria-labelledby="pg-label-map">
-<svg viewBox="0 0 320 180" role="img" aria-label="Sample map. Not a live analysis.">
-<rect width="320" height="180" fill="#f4f4f4"></rect>
-<path d="M40 140 L70 90 L120 70 L180 55 L230 80 L260 120 L200 150 L110 155 Z" fill="#1b659d" fill-opacity="0.35" stroke="#1b659d" stroke-width="2"></path>
-<circle cx="150" cy="110" r="5" fill="#121212"></circle>
-</svg>
-<p class="pg-note" id="pg-map-note">Sample data. A 15 minute drive polygon around the sample origin. This is not a live analysis.</p>
 </div>
-<div class="pg-panel pg-json" role="tabpanel" aria-labelledby="pg-label-json">
-<pre class="pg-pre" id="pg-json">{
+<div data-screen-panel="keys" hidden>
+<p class="proto-h">API keys</p>
+<p class="proto-sub">Keys for the MCP Server and the REST API. The full key is shown once.</p>
+<table class="proto-table">
+<thead><tr><th>Name</th><th>Key</th><th>Scope</th><th>Last used</th></tr></thead>
+<tbody>
+<tr><td>prod-backend</td><td class="mono">mapid_sk_live_••••4f2a</td><td>Full</td><td>2 min ago</td></tr>
+<tr><td>cursor-dev</td><td class="mono">mapid_sk_test_••••91c0</td><td>Read, analyze</td><td>Yesterday</td></tr>
+<tr><td>claude-team</td><td class="mono">mapid_sk_live_••••7b13</td><td>Read, analyze, build</td><td>3 days ago</td></tr>
+</tbody>
+</table>
+<button type="button" class="pill pill-dark proto-btn">Create a key</button>
+</div>
+<div data-screen-panel="usage" hidden>
+<p class="proto-h">Usage and logs</p>
+<p class="proto-sub">Every credit spent, by tool, source, key, and member.</p>
+<table class="proto-table">
+<thead><tr><th>Tool</th><th>Calls</th><th>Credits</th><th>Confidence</th><th>Errors</th></tr></thead>
+<tbody>
+<tr><td>service_area_check</td><td>1,204</td><td>4,816</td><td>90</td><td>0.4%</td></tr>
+<tr><td>site_scout</td><td>312</td><td>3,744</td><td>81</td><td>1.1%</td></tr>
+<tr><td>hazard_exposure</td><td>280</td><td>2,240</td><td>85</td><td>0.0%</td></tr>
+<tr><td>make_report</td><td>190</td><td>1,140</td><td>n/a</td><td>0.5%</td></tr>
+</tbody>
+</table>
+<p class="proto-sub">10:42:07 · 200 · POST /tools/service_area_check · key prod-backend · 4 cr · 1.8 s</p>
+</div>
+<div data-screen-panel="billing" hidden>
+<p class="proto-h">Billing</p>
+<p class="proto-sub">One credit balance for the Agent and the MCP Server. Plan: Pay as you go.</p>
+<p class="proto-cost">37,520 credits</p>
+<p class="proto-sub">Top-ups never expire while the account is active. Prices are still placeholders.</p>
+<table class="proto-table">
+<thead><tr><th>Group</th><th>Example</th><th>Credits</th></tr></thead>
+<tbody>
+<tr><td>Check</td><td>validate_data</td><td>0.3</td></tr>
+<tr><td>Connect</td><td>read_open_data</td><td>1</td></tr>
+<tr><td>Analyze, light</td><td>service_area_check</td><td>4</td></tr>
+<tr><td>Analyze, heavy</td><td>site_scout</td><td>12</td></tr>
+<tr><td>Build</td><td>make_report</td><td>6</td></tr>
+</tbody>
+</table>
+</div>
+<div data-screen-panel="docs" hidden>
+<p class="proto-h">Docs and playground</p>
+<p class="proto-sub">service_area_check · Analyze · 4 credits · Live. Who and what you reach from a point in N minutes.</p>
+<p class="proto-sub">origin 106.8272, -6.1754 · minutes 15 · mode drive · Key: cursor-dev (test)</p>
+<p class="proto-status">Done</p>
+<pre class="proto-pre">{
   "sample": true,
   "tool": "service_area_check",
   "status": "Done",
   "credits": 4,
   "confidence": 91,
-  "method": "Road network isochrone, 15 minutes",
-  "note": "Sample data. This is not a live analysis.",
-  "counts": { "customersInside": 1204 }
+  "note": "Sample data. This is not a live analysis."
 }</pre>
 </div>
-<div class="pg-panel pg-code" role="tabpanel" aria-labelledby="pg-label-code">
-<p class="pg-note" id="pg-code-note">Sample data. The server URL is a placeholder, and the bearer value is not a real key.</p>
-<p class="pg-code-h">curl</p>
-<pre class="pg-pre" id="pg-curl">curl -X POST "[MCP server URL]/tools/service_area_check" \
-  -H "Authorization: Bearer …" \
-  -H "Content-Type: application/json" \
-  -d '{"origin":[106.8272,-6.1754],"minutes":15,"mode":"drive"}'</pre>
-<p class="pg-code-h">Python</p>
-<pre class="pg-pre" id="pg-py">import requests
-requests.post(
-  "[MCP server URL]/tools/service_area_check",
-  headers={"Authorization": "Bearer …"},
-  json={"origin": [106.8272, -6.1754], "minutes": 15, "mode": "drive"},
-)</pre>
-<p class="pg-code-h">JS</p>
-<pre class="pg-pre" id="pg-js">await request.post("[MCP server URL]/tools/service_area_check", {
-  headers: { Authorization: "Bearer …" },
-  body: JSON.stringify({ origin: [106.8272, -6.1754], minutes: 15, mode: "drive" }),
-})</pre>
+</div>
+</div>
+</div>
+
+<div class="proto" data-product-panel="agent" hidden>
+<div class="proto-top"><b>MAPID MCP <em>Agent</em></b><span>app.mapid.io</span><span class="proto-sample">Sample data</span><span class="proto-credits">Avi · 37,520 credits</span></div>
+<div class="proto-body">
+<nav class="proto-side" aria-label="Agent screens">
+<button type="button" data-screen="home" aria-selected="true">Home</button>
+<button type="button" data-screen="workspace" aria-selected="false">Workspace</button>
+<button type="button" data-screen="output" aria-selected="false">Output</button>
+<button type="button" data-screen="share" aria-selected="false">Share</button>
+<button type="button" data-screen="projects" aria-selected="false">Projects</button>
+<button type="button" data-screen="automations" aria-selected="false">Automations</button>
+</nav>
+<div class="proto-main">
+<div data-screen-panel="home">
+<p class="proto-h">What do you want to know about a place?</p>
+<p class="proto-sub">Ask in plain words. A WebGIS dashboard is the default. Output: Auto.</p>
+<div class="proto-ask">
+<p>Which buildings are at risk of flooding? Make it a PDF report for the board.</p>
+<button type="button" class="pill pill-dark proto-btn" data-go="workspace">Ask</button>
+</div>
+<div class="proto-cards">
+<button type="button" class="proto-card proto-pick" data-go="workspace"><b>Site scout</b><span>Rank spots for a new branch</span></button>
+<button type="button" class="proto-card proto-pick" data-go="workspace"><b>Flood exposure</b><span>What sits in a hazard zone</span></button>
+<button type="button" class="proto-card proto-pick" data-go="workspace"><b>Service area</b><span>Who you reach in N minutes</span></button>
+<button type="button" class="proto-card proto-pick" data-go="projects"><b>Recent projects</b><span>Flood exposure, south shore</span></button>
+</div>
+</div>
+<div data-screen-panel="workspace" hidden>
+<p class="proto-h">Flood exposure, south shore</p>
+<p class="proto-askline">Which buildings are at risk of flooding? Make it a PDF report for the board.</p>
+<div class="proto-split">
+<div class="proto-card">
+<p class="proto-h2">Plan · 4 steps · 15 credits</p>
+<ol class="proto-list">
+<li>validate_data</li>
+<li>hazard_exposure</li>
+<li>confidence_score</li>
+<li>make_report</li>
+</ol>
+<p class="proto-h2">Accuracy check</p>
+<ul class="proto-list">
+<li>Fixed 2 swapped coordinates</li>
+<li>OK, CRS matches</li>
+<li>Confidence High · 86/100</li>
+</ul>
+<p class="proto-status">Done</p>
+</div>
+<div class="proto-card">
+<svg viewBox="0 0 320 180" role="img" aria-label="Sample map of a flood zone and buildings at risk.">
+<rect width="320" height="180" fill="#f4f4f4"></rect>
+<path d="M30 150 L80 120 L140 130 L200 90 L270 110 L250 160 L90 165 Z" fill="#1b659d" fill-opacity=".35" stroke="#1b659d" stroke-width="2"></path>
+<circle cx="120" cy="140" r="4" fill="#121212"></circle>
+<circle cx="168" cy="128" r="4" fill="#121212"></circle>
+<circle cx="210" cy="118" r="4" fill="#121212"></circle>
+</svg>
+<p class="proto-sub">Sample data. 194 buildings touch the flood zone, 17.4 ha. Sources: OSM (ODbL), flood zone v2.</p>
+<div class="proto-chips">
+<button type="button" data-go="output">Make a dashboard</button>
+<button type="button" data-go="share">Share with my team</button>
+<button type="button" data-go="automations">Run this every Monday</button>
+</div>
+</div>
+</div>
+</div>
+<div data-screen-panel="output" hidden>
+<p class="proto-h">Output</p>
+<p class="proto-sub">WebGIS, dashboard, PDF, or answer only. This view is the PDF. Version 2.</p>
+<div class="proto-card proto-doc">
+<p class="proto-kicker">MAPID MCP · Analysis report · 8 Dec 2026</p>
+<p class="proto-h2">Flood exposure, south shore</p>
+<p>194 buildings · 40% of area · 17.4 ha</p>
+<p>1. Findings. 2. Method. 3. Confidence and limits.</p>
+<p class="proto-sub">Sample data. Confidence High · 86/100.</p>
+</div>
+</div>
+<div data-screen-panel="share" hidden>
+<p class="proto-h">Share “Flood exposure, south shore”</p>
+<ul class="proto-list">
+<li>Invite people · Can view</li>
+<li>General access · Only people invited</li>
+<li>Publish WebGIS · Copy link · Embed</li>
+<li>Show method, sources, and confidence to viewers</li>
+</ul>
+<p class="proto-status">Sample data</p>
+</div>
+<div data-screen-panel="projects" hidden>
+<p class="proto-h">Projects</p>
+<p class="proto-sub">Every chat with its layers and outputs.</p>
+<ul class="proto-list">
+<li>Flood exposure, south shore · PDF · 2 h ago</li>
+<li>Best cafe spots · WebGIS · yesterday</li>
+<li>15 min reach from depots · Dashboard · weekly</li>
+<li>Supplier plots vs forest loss · PDF · weekly</li>
+</ul>
+</div>
+<div data-screen-panel="automations" hidden>
+<p class="proto-h">Automations</p>
+<p class="proto-sub">Workflows you set up by chat. Edit them as steps or by asking.</p>
+<table class="proto-table">
+<thead><tr><th>Name</th><th>Runs</th><th>Skill</th><th>Last run</th></tr></thead>
+<tbody>
+<tr><td>Weekly flood check</td><td>Mon 07:00</td><td>hazard_exposure</td><td>OK</td></tr>
+<tr><td>Delivery area SLA</td><td>Mon 07:00</td><td>service_area_check</td><td>OK</td></tr>
+<tr><td>CCTV alert</td><td>Every 5 min</td><td>live_ops_monitor</td><td>Alert sent</td></tr>
+<tr><td>Competitor watch</td><td>Weekly</td><td>competitor_watch</td><td>Failed: source down</td></tr>
+</tbody>
+</table>
+<p class="proto-sub">Steps: trigger, input, skill, check, condition, output. Status is written in words.</p>
+</div>
+</div>
+</div>
+</div>
+
+<div class="proto" data-product-panel="mcp" hidden>
+<div class="proto-top"><b>MAPID MCP <em>Server</em></b><span>Inside the Console</span><span class="proto-sample">Sample data</span><span class="proto-credits">37,520 credits</span></div>
+<div class="proto-body">
+<nav class="proto-side" aria-label="MCP screens">
+<button type="button" data-screen="sources" aria-selected="true">Data sources</button>
+<button type="button" data-screen="tools" aria-selected="false">Tools</button>
+<button type="button" data-screen="job" aria-selected="false">Job trace</button>
+<button type="button" data-screen="connect" aria-selected="false">Connect a client</button>
+</nav>
+<div class="proto-main">
+<div data-screen-panel="sources">
+<p class="proto-h">Data sources</p>
+<p class="proto-sub">Data the MCP Server can read. The Agent and your apps use the same list.</p>
+<table class="proto-table">
+<thead><tr><th>Name</th><th>Type</th><th>Layers</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>stores_prod</td><td>PostGIS</td><td>4</td><td>Healthy</td></tr>
+<tr><td>customers.csv</td><td>Upload</td><td>1</td><td>Checked, 3 fixes</td></tr>
+<tr><td>cctv_feed</td><td>Live feed</td><td>10</td><td>Healthy</td></tr>
+<tr><td>OpenStreetMap</td><td>Open data</td><td>6</td><td>On</td></tr>
+<tr><td>WorldPop 100 m</td><td>Open data</td><td>1</td><td>On</td></tr>
+</tbody>
+</table>
+</div>
+<div data-screen-panel="tools" hidden>
+<p class="proto-h">Tools</p>
+<p class="proto-sub">What the MCP Server exposes. Same list in Claude, Cursor, ChatGPT, and the Agent. 28 tools: 2 Connect, 21 Analyze, 2 Check, 3 Build.</p>
+<table class="proto-table">
+<thead><tr><th>Tool</th><th>Group</th><th>Credits</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td>connect_source</td><td>Connect</td><td>1</td><td>Live</td></tr>
+<tr><td>service_area_check</td><td>Analyze</td><td>4</td><td>Live</td></tr>
+<tr><td>site_scout</td><td>Analyze</td><td>12</td><td>Beta</td></tr>
+<tr><td>hazard_exposure</td><td>Analyze</td><td>8</td><td>Live</td></tr>
+<tr><td>territory_builder</td><td>Analyze</td><td>10</td><td>Planned</td></tr>
+<tr><td>validate_data</td><td>Check</td><td>0.3</td><td>Live</td></tr>
+<tr><td>make_webgis</td><td>Build</td><td>3</td><td>Live</td></tr>
+<tr><td>make_report</td><td>Build</td><td>6</td><td>Beta</td></tr>
+</tbody>
+</table>
+</div>
+<div data-screen-panel="job" hidden>
+<p class="proto-h">Job job_7f3a</p>
+<p class="proto-sub">service_area_check · key prod-backend · 10:42, 8 Dec</p>
+<div class="proto-kpis">
+<div><span>Status</span><b>Done</b><em>with 2 data fixes</em></div>
+<div><span>Credits</span><b>4</b><em>shown before the run</em></div>
+<div><span>Duration</span><b>1.8 s</b><em>p95 3.1 s</em></div>
+<div><span>Confidence</span><b>91/100</b><em>High</em></div>
+</div>
+<ol class="proto-list">
+<li>request · origin 106.8272, -6.1754 · 15 min · drive</li>
+<li>validate_data · 2 swapped coordinates fixed · 0.3 cr</li>
+<li>read_open_data · OSM roads, WorldPop 100 m</li>
+<li>isochrone · drive, 15 min · 3 cr</li>
+<li>spatial_join · 1,204 customers inside · 0.7 cr</li>
+<li>confidence_score · 91</li>
+</ol>
+<p class="proto-sub">Sample data. Sources include OSM (ODbL).</p>
+</div>
+<div data-screen-panel="connect" hidden>
+<p class="proto-h">Connect a client</p>
+<p class="proto-sub">Add the MAPID MCP Server to Claude, ChatGPT, Cursor, VS Code, or REST. Sign in with MAPID, or use an API key for servers.</p>
+<pre class="proto-pre">{
+  "mcpServers": {
+    "mapid": {
+      "url": "[MCP server URL]",
+      "headers": { "Authorization": "Bearer …" }
+    }
+  }
+}</pre>
+<p class="proto-status">Waiting for the first call</p>
+<p class="proto-sub">Try asking: “Using MAPID, who lives within 15 minutes of Monas?”</p>
 </div>
 </div>
 </div>
