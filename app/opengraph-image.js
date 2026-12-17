@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ImageResponse } from 'next/og';
 
-export const alt = 'MAPID MCP: one spatial engine, two ways in';
+export const alt = 'MAPID Platform: one spatial engine, two ways in';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -26,7 +26,7 @@ export default function OpengraphImage() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={`data:image/png;base64,${logo}`} width={316} height={67} alt="" />
         <div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>
-          <div style={{ fontSize: 30, fontWeight: 600, color: '#1b659d' }}>MAPID MCP</div>
+          <div style={{ fontSize: 30, fontWeight: 600, color: '#1b659d' }}>MAPID Platform</div>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05, letterSpacing: '-0.03em', maxWidth: 980 }}>
             One spatial engine. Two ways in.
           </div>

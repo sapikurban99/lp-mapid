@@ -26,7 +26,7 @@ export default function SiteHeader() {
       if (e.key === 'Escape') close(true);
     };
     const onResize = () => {
-      if (window.innerWidth > 980) setOpen(false);
+      if (window.innerWidth > 1100) setOpen(false);
     };
     document.addEventListener('keydown', onKey);
     window.addEventListener('resize', onResize);
@@ -62,10 +62,10 @@ export default function SiteHeader() {
       </div>
       <header className="site-header">
         <nav aria-label="Main" className="wrap site-nav">
-          <a href="/" className="brand" aria-label="MAPID MCP home">
+          <a href="/" className="brand" aria-label="MAPID Platform home">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/mapid-logo.png" alt="MAPID" width="112" height="24" />
-            <span>MCP</span>
+            <span>Platform</span>
           </a>
           <ul className="nav-links">{links}</ul>
           <a

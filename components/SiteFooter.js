@@ -33,7 +33,7 @@ export default function SiteFooter() {
             <div className="brand">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/mapid-logo.png" alt="MAPID" width="112" height="24" />
-              <span>MCP</span>
+              <span>Platform</span>
             </div>
             <p>One spatial engine: an Agent, an MCP Server and a Console, built on the MAPID ecosystem.</p>
           </div>
