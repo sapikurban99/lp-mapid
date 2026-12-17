@@ -546,6 +546,11 @@ main [id]{scroll-margin-top:88px}
 .m-keys em{grid-row:1 / span 2;grid-column:2;align-self:center;font-style:normal;font-size:12px;color:#5c5c5c}
 .m-bill{margin:8px 0 0;font-size:13px;line-height:20px;color:#5c5c5c}
 .m-bill b{color:#000000}
+.m-used{margin:8px 0 0;display:flex;align-items:baseline;gap:8px}
+.m-used b{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.02em}
+.m-used span{font-size:14px;line-height:20px;color:#5c5c5c}
+.m-meter,.proto-meter{height:10px;margin-top:10px;background:#e6eef5;border-radius:9999px;overflow:hidden}
+.m-meter span,.proto-meter span{display:block;height:100%;background:#1b659d;border-radius:9999px}
 .m-jobs{width:100%;border-collapse:collapse;font-size:13px;line-height:18px;margin-top:8px;min-width:560px}
 .m-jobs th{text-align:left;font-size:12px;font-weight:600;color:#5c5c5c;padding:6px 10px 6px 0}
 .m-jobs td{padding:9px 10px 9px 0;border-top:1px solid #ababab4d}
@@ -591,37 +596,39 @@ main [id]{scroll-margin-top:88px}
 .pg-products{display:flex;flex-wrap:wrap;gap:8px;margin-top:40px}
 .pg-product{min-height:44px;padding:0 18px;border-radius:9999px;border:1px solid #8a8a8a;background:#ffffff;color:#5c5c5c;font:600 15px Figtree,Arial,sans-serif}
 .pg-product[aria-selected="true"]{background:#121212;color:#ffffff;border-color:#121212}
-.proto{margin-top:24px;background:#f4f4f4;border-radius:28px;padding:8px}
+.proto{margin-top:24px;background:#f4f4f4;border-radius:16px;padding:16px}
 .proto-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 14px 14px;font-size:14px}
 .proto-top b{font-size:15px}
 .proto-top em{font-style:normal;color:#1b659d}
 .proto-top>span{color:#5c5c5c}
-.proto-sample{margin-left:auto;font-size:12px;font-weight:600;color:#5c5c5c;background:#dcdcdc;border-radius:4px;padding:2px 8px}
+.proto-top>.proto-sample{color:#121212;background:#ffffff;border:1px solid #8a8a8a}
+.proto-sample{margin-left:auto;font-size:12px;font-weight:600;color:#121212;background:#ffffff;border:1px solid #8a8a8a;border-radius:4px;padding:2px 8px}
 .proto-credits{background:#ffffff;border-radius:9999px;padding:4px 12px;font-weight:600;color:#121212}
-.proto-body{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px}
-.proto-side{background:#ffffff;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:2px}
-.proto-side button{text-align:left;min-height:44px;border:0;border-radius:12px;background:transparent;color:#5c5c5c;font:600 14px Figtree,Arial,sans-serif;padding:0 12px}
+.proto-body{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+.proto-side{background:#ffffff;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:2px;align-self:start}
+.proto-side button{text-align:left;min-height:44px;height:auto;border:0;border-radius:8px;background:transparent;color:#5c5c5c;font:600 14px/20px Figtree,Arial,sans-serif;padding:8px 12px}
 .proto-side button[aria-selected="true"]{background:#e8f1f8;color:#1b659d}
-.proto-main{background:#ffffff;border-radius:20px;padding:22px 24px;min-width:0}
+.proto-main{background:#ffffff;border-radius:12px;padding:22px 24px;min-width:0}
 .proto-h{margin:0;font-size:22px;line-height:28px;font-weight:600}
+.proto-main>[data-screen-panel]>.proto-h{font-size:32px;line-height:40px}
 .proto-h2{margin:16px 0 8px;font-size:15px;line-height:22px;font-weight:600}
 .proto-sub,.proto-askline{margin:8px 0 0;color:#5c5c5c;font-size:14px;line-height:21px}
 .proto-kicker{margin:0 0 8px;font-size:12px;line-height:16px;color:#5c5c5c}
 .proto-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:16px}
-.proto-kpis div{background:#f4f4f4;border-radius:16px;padding:12px 14px}
+.proto-kpis div{background:#f4f4f4;border-radius:12px;padding:12px 14px}
 .proto-kpis span,.proto-kpis em{display:block;font-style:normal;font-size:12px;line-height:16px;color:#5c5c5c}
 .proto-kpis b{display:block;font-size:22px;line-height:28px;margin-top:4px}
-.proto-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;margin-top:12px}
-.proto-card{background:#f4f4f4;border-radius:16px;padding:14px 16px}
+.proto-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;margin-top:12px;align-items:start}
+.proto-card{background:#f4f4f4;border-radius:12px;padding:14px 16px}
 .proto-main>.proto-card{background:#f4f4f4}
 .proto-list{margin:8px 0 0;padding-left:18px;font-size:14px;line-height:22px}
 .proto-table{width:100%;border-collapse:collapse;font-size:13px;line-height:18px;margin-top:12px}
 .proto-table th{text-align:left;font-size:12px;color:#5c5c5c;padding:6px 10px 6px 0}
 .proto-table td{padding:9px 10px 9px 0;border-top:1px solid #ababab4d}
 .proto-btn{border:0;margin-top:16px;cursor:pointer}
-.proto-ask{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#f4f4f4;border-radius:16px;padding:14px 16px;margin-top:16px}
+.proto-ask{display:flex;gap:12px;align-items:center;justify-content:space-between;background:#f4f4f4;border-radius:12px;padding:14px 16px;margin-top:16px}
 .proto-ask p{margin:0;font-weight:600}
-.proto-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.proto-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:12px}
 .proto-pick{text-align:left;border:0;cursor:pointer;font:inherit;color:inherit;display:flex;flex-direction:column;gap:4px}
 .proto-pick span{color:#5c5c5c;font-size:13px;line-height:18px}
 .proto-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
@@ -649,9 +656,9 @@ main [id]{scroll-margin-top:88px}
 .proto-line{margin:8px 0 0;font-size:16px;line-height:24px}
 .proto-answer-map{max-width:280px;margin-top:12px}
 .proto-projects{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px}
-.proto-proj{display:flex;align-items:center;gap:12px;background:#f4f4f4;border-radius:12px;padding:12px}
-.proto-proj b{display:block;font-size:15px;line-height:22px}
-.proto-proj span{display:block;color:#5c5c5c;font-size:13px;line-height:18px}
+.proto-proj{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#f4f4f4;border-radius:12px;padding:0 16px;min-height:60px}
+.proto-proj b{font-size:15px;line-height:22px}
+.proto-proj span{color:#5c5c5c;font-size:13px;line-height:18px;white-space:nowrap}
 .proto-main .proto-thumb{width:64px;height:48px;flex:none;border-radius:8px}
 .proto-go{min-height:44px;padding:0 16px;border:0;border-radius:9999px;background:#121212;color:#ffffff;font:600 14px Figtree,Arial,sans-serif}
 .proto-go:hover{background:#1b659d}
@@ -660,7 +667,7 @@ main [id]{scroll-margin-top:88px}
 .proto-work{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);gap:16px;align-items:start;margin-top:16px}
 .proto-drawer{border-left:1px solid #ababab4d;padding-left:16px}
 .proto-ph{background:#dcdcdc;border-radius:12px;min-height:160px;margin-top:12px}
-.proto-ph-sm{min-height:72px;border-radius:8px;margin-top:0}
+.proto-ph-sm{height:96px;min-height:96px;max-height:96px;flex:none;border-radius:8px;margin-top:0}
 .proto-field{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12px;line-height:16px;font-weight:600;color:#5c5c5c}
 .proto-field input,.proto-field select{min-height:44px;border:1px solid #ababab4d;border-radius:8px;background:#ffffff;color:#121212;font:400 14px Figtree,Arial,sans-serif;padding:0 12px}
 .proto-field input[type="checkbox"]{min-height:20px;width:20px;margin-top:8px}
@@ -677,7 +684,7 @@ main [id]{scroll-margin-top:88px}
 .proto-chips button{min-height:44px}
 .proto-chips button[aria-pressed="true"]{background:#e8f1f8;color:#1b659d;border-color:#1b659d}
 button.proto-ask{width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit}
-.proto-proj button{border:0;background:transparent;text-align:left;font:inherit;color:inherit;padding:0;min-height:44px}
+.proto-proj button{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;border:0;background:transparent;text-align:left;font:inherit;color:inherit;padding:0;min-height:60px}
 @media (max-width:800px){
 .proto-body,.proto-split,.proto-kpis,.proto-cards,.proto-stats,.proto-work{grid-template-columns:minmax(0,1fr)}
 .proto-side{flex-direction:row;overflow-x:auto}
