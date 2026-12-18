@@ -1,3 +1,8 @@
+'use client';
+
+import { usePathname } from 'next/navigation';
+import { hidesChrome } from '../lib/site';
+
 const PRODUCT = [
   ['/playground#agent', 'Agent'],
   ['/playground#mcp', 'MCP'],
@@ -25,6 +30,9 @@ const list = (items) => (
 );
 
 export default function SiteFooter() {
+  const pathname = usePathname() || '/';
+  if (hidesChrome(pathname)) return null;
+
   return (
     <footer className="site-footer">
       <div className="wrap">

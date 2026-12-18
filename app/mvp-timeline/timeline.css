@@ -1,0 +1,115 @@
+.gantt-page {
+  background: #fff;
+  color: #1a1a1a;
+  min-height: 100vh;
+  padding: 36px 32px 64px;
+}
+
+.gantt-head { max-width: 920px; margin-bottom: 28px; }
+
+.gantt-eye {
+  margin: 0 0 8px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.gantt-page h1 {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.gantt-sub {
+  margin: 10px 0 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: #3d3d3d;
+}
+
+.gantt-scroll { overflow-x: auto; }
+
+.gantt {
+  --names: 168px;
+  --when: 132px;
+  --track: minmax(640px, 1fr);
+  min-width: 940px;
+}
+
+.gantt-scale,
+.gantt-row {
+  display: grid;
+  grid-template-columns: var(--names) var(--track) var(--when);
+  align-items: center;
+}
+
+.gantt-scale { height: 28px; color: #8d8d8d; font-size: 12px; font-weight: 600; }
+
+.gantt-track { position: relative; height: 100%; }
+
+.gantt-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.gantt-tick:first-child { transform: none; }
+
+.gantt-group { margin-top: 18px; }
+
+.gantt-group-name {
+  margin: 0 0 6px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gantt-group-name.y { color: #1a6ea6; }
+.gantt-group-name.d { color: #3d7eab; }
+
+.gantt-row { min-height: 36px; }
+
+.gantt-names {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  padding-right: 16px;
+}
+
+.gantt-when {
+  font-size: 13px;
+  line-height: 18px;
+  color: #6b6b6b;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.gantt-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #ececec;
+}
+
+.gantt-bar {
+  position: absolute;
+  top: 8px;
+  height: 20px;
+  border-radius: 5px;
+}
+
+.gantt-bar.y { background: #1a6ea6; }
+.gantt-bar.d { background: #b9d4ee; }
+
+@media (max-width: 720px) {
+  .gantt-page { padding: 24px 20px 40px; }
+  .gantt-page h1 { font-size: 32px; }
+}

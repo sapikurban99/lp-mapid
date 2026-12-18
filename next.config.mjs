@@ -7,6 +7,14 @@ const nextConfig = {
       { source: '/mcp', destination: '/playground#mcp', permanent: false },
     ];
   },
+  async headers() {
+    return [
+      {
+        source: '/mvp-timeline',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

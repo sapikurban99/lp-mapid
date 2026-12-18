@@ -1,8 +1,8 @@
-import { SITE_URL } from '../lib/site';
+import { SITE_URL, UNLISTED } from '../lib/site';
 
 export default function robots() {
   return {
-    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/'] }],
+    rules: [{ userAgent: '*', allow: '/', disallow: ['/api/', ...UNLISTED] }],
     sitemap: `${SITE_URL}/sitemap.xml`,
   };
 }

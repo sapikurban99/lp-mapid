@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { NAV } from '../lib/site';
+import { NAV, hidesChrome } from '../lib/site';
 
 function isCurrent(pathname, href) {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
@@ -20,7 +20,7 @@ export default function SiteHeader() {
   };
 
   useEffect(() => {
-    if (!open) return undefined;
+    if (!open || hidesChrome(pathname)) return undefined;
     drawerRef.current?.querySelector('a')?.focus();
     const onKey = (e) => {
       if (e.key === 'Escape') close(true);
@@ -34,7 +34,9 @@ export default function SiteHeader() {
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', onResize);
     };
-  }, [open]);
+  }, [open, pathname]);
+
+  if (hidesChrome(pathname)) return null;
 
   const links = NAV.map((item) => (
     <li key={item.href}>
