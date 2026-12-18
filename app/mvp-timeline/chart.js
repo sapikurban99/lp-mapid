@@ -17,12 +17,12 @@ export default function GanttChart() {
 
   useEffect(() => {
     if (!openId) return;
-    document.getElementById('task-detail')?.scrollIntoView({ block: 'nearest' });
+    document.getElementById('task-detail')?.scrollIntoView({ block: 'center' });
   }, [openId]);
 
   return (
     <>
-      <p className="gantt-hint">Click a bar to read what that task has to do, and the line it came from.</p>
+      <p className="gantt-hint">Click a bar. The task and its source open under that row.</p>
       <div className="gantt-scroll">
         <div className="gantt" role="table" aria-label="Two FDEs, five weeks">
           <div className="gantt-scale" aria-hidden="true">
@@ -39,7 +39,11 @@ export default function GanttChart() {
 
           {GROUPS.map((group) => (
             <section className="gantt-group" key={group}>
-              <h2 className={`gantt-group-name ${group === 'Yusuf' ? 'y' : 'd'}`}>{group}</h2>
+              <h2 className="gantt-group-name">
+                <i className={`swatch ${group === 'Yusuf' ? 'y' : 'd'}`} aria-hidden="true" />
+                {group}
+                <span>{group === 'Yusuf' ? 'MCP and Console' : 'Chat'}</span>
+              </h2>
               {TASKS.filter((item) => item.group === group).map((item) => {
                 const id = taskId(item);
                 const selected = id === openId;

@@ -27,7 +27,7 @@ export default function MvpTimelinePage() {
   return (
     <main id="main" className="gantt-page">
       <header className="gantt-head">
-        <p className="gantt-eye">Platform kickoff · 11 January 2027</p>
+        <p className="gantt-eye">Platform kickoff, 11 January 2027</p>
         <h1>Two FDEs, five weeks.</h1>
         <p className="gantt-sub">Yusuf on MCP and Console. Difta on chat. An estimate, not a commitment.</p>
       </header>
