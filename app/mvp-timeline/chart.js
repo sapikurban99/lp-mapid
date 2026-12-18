@@ -24,7 +24,7 @@ export default function GanttChart() {
     <>
       <p className="gantt-hint">Click a bar. The task and its source open under that row.</p>
       <div className="gantt-scroll">
-        <div className="gantt" role="table" aria-label="Two FDEs, five weeks">
+        <div className="gantt" role="table" aria-label="Two FDEs, through 11 February">
           <div className="gantt-scale" aria-hidden="true">
             <div className="gantt-names" />
             <div className="gantt-track">
