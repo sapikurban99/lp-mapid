@@ -6,13 +6,13 @@ const fmt=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:1});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let rnd=(()=>{let s=20261127;return()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296))})();
 const ML=window.maplibregl;
-const STYLE='https://basemap.mapid.io/styles/street-2d-building/style.json?key=67aacc7e051d92f468af03c4';
+// MAPID street tiles only cover Indonesia, so the Helsinki demo would stay blank.
+// Liberty is a world street style. Its own credit (OpenFreeMap, OpenMapTiles, OSM) stays on the map.
+const STYLE='https://tiles.openfreemap.org/styles/liberty';
 const FALLBACK_STYLE={version:8,sources:{},layers:[{id:'bg',type:'background',paint:{'background-color':'#eceae4'}}]};
-const map=new ML.Map({container:'d-map',style:STYLE,center:[24.944,60.171],zoom:14,maxZoom:19,scrollZoom:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,attributionControl:false});
+const map=new ML.Map({container:'d-map',style:STYLE,center:[24.944,60.171],zoom:14,maxZoom:19,scrollZoom:false,dragRotate:false,pitchWithRotate:false,touchPitch:false,maxPitch:0,attributionControl:true});
 map.on('styleimagemissing',e=>{if(!map.hasImage(e.id))map.addImage(e.id,{width:1,height:1,data:new Uint8Array(4)})});
 map.touchZoomRotate.disableRotation();map.keyboard.disableRotation();
-// Single attribution: MAPID only (the default control would also list the style source credits).
-map.addControl({onAdd(){const d=document.createElement('div');d.className='maplibregl-ctrl maplibregl-ctrl-attrib';d.innerHTML='<div class="maplibregl-ctrl-attrib-inner"><a href="https://mapid.co.id/" target="_blank" rel="noopener">&copy; MAPID Maps</a></div>';return d},onRemove(){}},'bottom-right');
 const cv=map.getCanvas();cv.addEventListener('focus',()=>map.scrollZoom.enable());cv.addEventListener('blur',()=>map.scrollZoom.disable());
 let styleOk=false;const ready=new Promise(res=>{map.once('load',()=>{styleOk=true;res()});setTimeout(()=>{if(!styleOk){console.warn('Basemap style did not load, using a plain background.');map.setStyle(FALLBACK_STYLE);map.once('style.load',res)}},8000)});
 // Overlays: each one is a GeoJSON source with fill, line and circle layers. Styles are baked into feature properties.
