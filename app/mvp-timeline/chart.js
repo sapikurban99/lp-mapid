@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { GROUPS, SOURCE, TASKS, TICKS, formatRange, leftOf, widthOf } from './plan';
 
 function taskId(item) {
@@ -9,13 +9,16 @@ function taskId(item) {
 
 export default function GanttChart() {
   const [openId, setOpenId] = useState(null);
-  const open = TASKS.find((item) => taskId(item) === openId) || null;
-  const waits = open?.waits ? TASKS.find((item) => item.task === open.waits) : null;
 
   const choose = (item) => {
     const id = taskId(item);
     setOpenId((current) => (current === id ? null : id));
   };
+
+  useEffect(() => {
+    if (!openId) return;
+    document.getElementById('task-detail')?.scrollIntoView({ block: 'nearest' });
+  }, [openId]);
 
   return (
     <>
@@ -40,61 +43,59 @@ export default function GanttChart() {
               {TASKS.filter((item) => item.group === group).map((item) => {
                 const id = taskId(item);
                 const selected = id === openId;
+                const prior = item.waits ? TASKS.find((row) => row.task === item.waits) : null;
                 return (
-                  <button
-                    key={id}
-                    type="button"
-                    className="gantt-row"
-                    aria-pressed={selected}
-                    aria-controls="task-detail"
-                    onClick={() => choose(item)}
-                  >
-                    <span className="gantt-names">{item.task}</span>
-                    <span className="gantt-track">
-                      {TICKS.map((tick) => (
-                        <i key={tick.date} className="gantt-line" style={{ left: `${leftOf(tick.date)}%` }} />
-                      ))}
-                      <span
-                        className={`gantt-bar ${item.group === 'Yusuf' ? 'y' : 'd'}`}
-                        style={{ left: `${leftOf(item.start)}%`, width: `${widthOf(item.start, item.end)}%` }}
-                      />
-                    </span>
-                    <span className="gantt-when">{formatRange(item.start, item.end)}</span>
-                  </button>
+                  <div className="gantt-item" key={id}>
+                    <button
+                      type="button"
+                      className="gantt-row"
+                      aria-pressed={selected}
+                      aria-expanded={selected}
+                      aria-controls="task-detail"
+                      onClick={() => choose(item)}
+                    >
+                      <span className="gantt-names">{item.task}</span>
+                      <span className="gantt-track">
+                        {TICKS.map((tick) => (
+                          <i key={tick.date} className="gantt-line" style={{ left: `${leftOf(tick.date)}%` }} />
+                        ))}
+                        <span
+                          className={`gantt-bar ${item.group === 'Yusuf' ? 'y' : 'd'}`}
+                          style={{ left: `${leftOf(item.start)}%`, width: `${widthOf(item.start, item.end)}%` }}
+                        />
+                      </span>
+                      <span className="gantt-when">{formatRange(item.start, item.end)}</span>
+                    </button>
+                    {selected ? (
+                      <section id="task-detail" className="task-detail">
+                        <p className={`task-who ${item.group === 'Yusuf' ? 'y' : 'd'}`}>{item.group}</p>
+                        <h2>{item.task}</h2>
+                        <p className="task-when">{formatRange(item.start, item.end)}</p>
+                        <h3>What it has to do</h3>
+                        <p>{item.do}</p>
+                        {prior ? (
+                          <>
+                            <h3>Needs the step before</h3>
+                            <p>
+                              <button type="button" className="task-link" onClick={() => choose(prior)}>
+                                {prior.task}
+                              </button>
+                              <span>{` · ${prior.group}, ${formatRange(prior.start, prior.end)}`}</span>
+                            </p>
+                          </>
+                        ) : null}
+                        <h3>Source</h3>
+                        <p className="task-doc">{SOURCE}</p>
+                        <blockquote>{item.source}</blockquote>
+                      </section>
+                    ) : null}
+                  </div>
                 );
               })}
             </section>
           ))}
         </div>
       </div>
-
-      <section id="task-detail" className="task-detail" aria-live="polite">
-        {open ? (
-          <>
-            <p className={`task-who ${open.group === 'Yusuf' ? 'y' : 'd'}`}>{open.group}</p>
-            <h2>{open.task}</h2>
-            <p className="task-when">{formatRange(open.start, open.end)}</p>
-            <h3>What it has to do</h3>
-            <p>{open.do}</p>
-            {waits ? (
-              <>
-                <h3>Needs the step before</h3>
-                <p>
-                  <button type="button" className="task-link" onClick={() => choose(waits)}>
-                    {waits.task}
-                  </button>
-                  <span> · {waits.group}, {formatRange(waits.start, waits.end)}</span>
-                </p>
-              </>
-            ) : null}
-            <h3>Source</h3>
-            <p className="task-doc">{SOURCE}</p>
-            <blockquote>{open.source}</blockquote>
-          </>
-        ) : (
-          <p className="task-empty">No task selected.</p>
-        )}
-      </section>
     </>
   );
 }
